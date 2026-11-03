@@ -56,7 +56,7 @@ zinit light jeffreytse/zsh-vi-mode
 zinit ice wait lucid
 zinit light zdharma-continuum/fast-syntax-highlighting
 
-# Deja keys: Ctrl+E accepts (kitty maps Cmd+E to it), Ctrl+N cycles; Tab stays with zsh completion
+# Deja keys: Ctrl+E accepts (kitty/ghostty map Cmd+E to it), Ctrl+N cycles; Tab stays with zsh completion
 export DEJA_ACCEPT_KEY='^E'
 export DEJA_CYCLE_KEY='^N'
 export DEJA_TOGGLE_KEY=''  # leave Ctrl+X free for ^X^K / ^X^L
