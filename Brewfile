@@ -98,6 +98,8 @@ cask "discord"
 cask "firefox"
 cask "font-hack-nerd-font"
 cask "font-jetbrains-mono-nerd-font"
+# Fast, native terminal emulator (default terminal)
+cask "ghostty"
 # GPU-based terminal emulator
 cask "kitty"
 # Tiling window manager
