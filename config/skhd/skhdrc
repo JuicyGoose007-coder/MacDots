@@ -3,10 +3,10 @@
 # Reload: skhd --reload
 
 # ─── Applications ───
-alt - return : open -na kitty
+alt - return : open -na Ghostty
 alt - b      : open -na Firefox --env MOZ_DISABLE_SAFE_MODE_KEY=1 --args -P main --new-window
 # alt - s      : open -na kitty --args /opt/homebrew/bin/spf
-alt - s      : open -na kitty --args /opt/homebrew/bin/yazi 
+alt - s      : open -na Ghostty --args -e /opt/homebrew/bin/yazi
 alt - e      : open "$HOME"
 alt - d      : /opt/homebrew/bin/skhd -k "ctrl - space"
 alt - v      : /opt/homebrew/bin/omniwmctl command open-command-palette clipboard
