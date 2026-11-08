@@ -16,6 +16,9 @@ bell-features = no-audio,no-system
 # font
 font-family = JetBrainsMono Nerd Font
 font-size = 14
+alpha-blending = linear
+font-thicken = true
+font-thicken-strength = 25
 
 # font size management
 keybind = ctrl+shift+backspace=reset_font_size
