@@ -4,7 +4,7 @@
 #
 #   ./install.sh            # everything
 #   ./install.sh link       # just (re)create symlinks
-#   ./install.sh brew|tmux|services
+#   ./install.sh brew|tmux|yazi|services
 
 set -euo pipefail
 
@@ -66,6 +66,16 @@ do_tmux() {
   done
 }
 
+# yazi plugins are pinned in config/yazi/package.toml; ya fetches them.
+do_yazi() {
+  if command -v ya >/dev/null 2>&1; then
+    info "ya pkg install"
+    ya pkg install
+  else
+    warn "ya not found; skipping yazi plugins"
+  fi
+}
+
 do_services() {
   ensure_brew
   local uid; uid=$(id -u)
@@ -101,10 +111,11 @@ case "${1:-all}" in
   brew)     do_brew ;;
   link)     do_link ;;
   tmux)     do_tmux ;;
+  yazi)     do_yazi ;;
   services) do_services ;;
-  all)      do_brew; do_link; do_tmux; do_services
+  all)      do_brew; do_link; do_tmux; do_yazi; do_services
             info "done. Open a new shell (or: exec zsh)."
             echo "   First run on a new Mac: grant Accessibility to OmniWM and skhd"
             echo "   (System Settings > Privacy & Security > Accessibility)." ;;
-  *)        echo "usage: $0 [all|brew|link|tmux|services]"; exit 1 ;;
+  *)        echo "usage: $0 [all|brew|link|tmux|yazi|services]"; exit 1 ;;
 esac

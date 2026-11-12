@@ -5,3 +5,5 @@
 config/tmux/plugins/
 config/herdr/sessions/
 config/herdr/.plugins.lock
+# yazi packages; restored from config/yazi/package.toml by `ya pkg install`
+config/yazi/plugins/mount.yazi/
