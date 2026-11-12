@@ -169,6 +169,8 @@ alias c='clear'
 # Graceful restart so "Reopen windows" stays off
 alias reboot="osascript -e 'tell application \"loginwindow\" to «event aevtrrst»'"
 alias rb='reboot'
+alias brew-update='~/MacDots/home/scripts/brew-update.sh'
+alias brew-clean='~/MacDots/home/scripts/brew-clean.sh'
 
 # Shell
 alias reload='exec zsh'
@@ -332,9 +334,6 @@ eval "$(starship init zsh)"
 # Bat Theme
 export BAT_THEME="muted-water"
 # export BAT_THEME="gruvbox-dark
-
-# Upgrade zen without greedy flag
-export HOMEBREW_UPGRADE_GREEDY_CASKS="zen"
 
 export NVM_DIR="$HOME/.nvm"
 # Load NVM only when a Node command is first used in this shell.

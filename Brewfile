@@ -72,6 +72,8 @@ brew "superfile"
 brew "taplo"
 # Terminal multiplexer
 brew "tmux"
+# Directory tree listing
+brew "tree"
 # Parser generator tool
 brew "tree-sitter-cli"
 # Language Server Protocol implementation for TypeScript wrapping tsserver
