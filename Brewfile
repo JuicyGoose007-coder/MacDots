@@ -98,9 +98,9 @@ cask "discord"
 cask "firefox"
 cask "font-hack-nerd-font"
 cask "font-jetbrains-mono-nerd-font"
-# Fast, native terminal emulator (default terminal)
+# Native GPU-accelerated terminal emulator (default terminal)
 cask "ghostty"
-# GPU-based terminal emulator
+# GPU-based terminal emulator (backup terminal)
 cask "kitty"
 # Tiling window manager
 cask "omniwm"

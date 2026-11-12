@@ -1,6 +1,4 @@
 # muted.nvim — water variant, ported from kitty/themes/muted-water.conf
-# Yellow slots reuse the palette's function purple (same as magenta) so the
-# scheme stays entirely cool; red is the only warm hue.
 palette = 0=#181c20
 palette = 1=#c34143
 palette = 2=#6a8f90
@@ -18,10 +16,10 @@ palette = 13=#8f9cc8
 palette = 14=#88b4c0
 palette = 15=#eef3f8
 
-cursor-color = #c8d0d8
-cursor-text = #181c20
 background = #181c20
 foreground = #dde4ea
+cursor-color = #c8d0d8
+cursor-text = #181c20
 selection-foreground = #eef3f8
 selection-background = #2e4258
 split-divider-color = #242a30
