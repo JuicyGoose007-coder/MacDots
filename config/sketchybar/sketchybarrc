@@ -1,5 +1,5 @@
-# muted-water theme. Colours come from colors.sh (keep it in sync with
-# kitty/themes/muted-water.conf); items are drawn as rounded pills to match
+# Catppuccin Mocha theme. Colours come from colors.sh (keep it in sync with
+# kitty/themes/catppuccin-mocha.conf); items are drawn as rounded pills to match
 # starship. Item reference: https://felixkratz.github.io/SketchyBar/config/items
 
 PLUGIN_DIR="$CONFIG_DIR/plugins"

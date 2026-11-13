@@ -4,7 +4,7 @@
 #
 #   ./install.sh            # everything
 #   ./install.sh link       # just (re)create symlinks
-#   ./install.sh brew|tmux|yazi|services
+#   ./install.sh brew|tmux|yazi|defaults|services
 
 set -euo pipefail
 
@@ -52,6 +52,14 @@ do_link() {
   for f in "$DOTS"/config/*; do
     link "$f" "$HOME/.config/$(basename "$f")"
   done
+  # Lazygit uses Application Support by default on macOS.
+  if [[ $(uname -s) == Darwin ]]; then
+    link "$DOTS/config/lazygit/config.yml" "$HOME/Library/Application Support/lazygit/config.yml"
+  fi
+  # Custom bat themes must be compiled before bat and file previews can use them.
+  if command -v bat >/dev/null 2>&1; then
+    bat cache --build
+  fi
 }
 
 # tmux plugins are plain git clones (no TPM); see config/tmux/tmux.conf.
@@ -74,6 +82,14 @@ do_yazi() {
   else
     warn "ya not found; skipping yazi plugins"
   fi
+}
+
+# Zen's in-app updater patches the bundle and breaks its signature
+# ("Zen.app is damaged"); leave updates to brew-update.sh instead.
+do_defaults() {
+  info "zen: disable in-app updates"
+  defaults write app.zen-browser.zen EnterprisePoliciesEnabled -bool true
+  defaults write app.zen-browser.zen DisableAppUpdate -bool true
 }
 
 do_services() {
@@ -112,10 +128,11 @@ case "${1:-all}" in
   link)     do_link ;;
   tmux)     do_tmux ;;
   yazi)     do_yazi ;;
+  defaults) do_defaults ;;
   services) do_services ;;
-  all)      do_brew; do_link; do_tmux; do_yazi; do_services
+  all)      do_brew; do_link; do_tmux; do_yazi; do_defaults; do_services
             info "done. Open a new shell (or: exec zsh)."
             echo "   First run on a new Mac: grant Accessibility to OmniWM and skhd"
             echo "   (System Settings > Privacy & Security > Accessibility)." ;;
-  *)        echo "usage: $0 [all|brew|link|tmux|yazi|services]"; exit 1 ;;
+  *)        echo "usage: $0 [all|brew|link|tmux|yazi|defaults|services]"; exit 1 ;;
 esac

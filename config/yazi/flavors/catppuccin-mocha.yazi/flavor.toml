@@ -1,0 +1,226 @@
+# Catppuccin Mocha, adapted to our rounded Yazi layout.
+# Main backgrounds stay transparent; selections and pills retain color.
+
+# : Manager {{{
+
+[mgr]
+cwd = { fg = "#94e2d5" }
+
+# Find
+find_keyword  = { fg = "#f9e2af", bold = true, italic = true, underline = true }
+find_position = { fg = "#f9e2af", bg = "reset", bold = true, italic = true }
+
+# Symlink
+symlink_target = { fg = "#a6adc8", italic = true }
+
+# Marker
+marker_copied   = { fg = "#a6e3a1", bg = "#a6e3a1" }
+marker_cut      = { fg = "#f38ba8", bg = "#f38ba8" }
+marker_marked   = { fg = "#89dceb", bg = "#89dceb" }
+marker_selected = { fg = "#f9e2af", bg = "#f9e2af" }
+
+# Count
+count_copied   = { fg = "#1e1e2e", bg = "#a6e3a1" }
+count_cut      = { fg = "#1e1e2e", bg = "#f38ba8" }
+count_selected = { fg = "#1e1e2e", bg = "#f9e2af" }
+
+# Border
+border_symbol = "│"
+border_style  = { fg = "#313244" }
+
+# : }}}
+
+
+# : Tabs {{{
+
+[tabs]
+active   = { fg = "#1e1e2e", bg = "#b4befe", bold = true }
+inactive = { fg = "#bac2de", bg = "#313244" }
+
+# Separator
+sep_inner = { open = "", close = "" }
+sep_outer = { open = "", close = "" }
+
+# : }}}
+
+
+# : Mode {{{
+
+[mode]
+normal_main = { fg = "#1e1e2e", bg = "#89b4fa", bold = true }
+normal_alt  = { fg = "#89b4fa", bg = "#313244" }
+
+# Select mode
+select_main = { fg = "#1e1e2e", bg = "#f9e2af", bold = true }
+select_alt  = { fg = "#f9e2af", bg = "#313244" }
+
+# Unset mode
+unset_main = { fg = "#1e1e2e", bg = "#f38ba8", bold = true }
+unset_alt  = { fg = "#f38ba8", bg = "#313244" }
+
+# : }}}
+
+
+# : Indicator of hovered file {{{
+
+[indicator]
+parent  = { fg = "#cdd6f4", bg = "#313244" }
+current = { fg = "#cdd6f4", bg = "#45475a", bold = true }
+preview = { bg = "#313244" }
+padding = { open = "", close = "" }
+
+# : }}}
+
+
+# : Status bar {{{
+
+[status]
+overall   = {}
+sep_left  = { open = "", close = "" }
+sep_right = { open = "", close = "" }
+
+# Permissions
+perm_sep   = { fg = "#585b70" }
+perm_type  = { fg = "#89b4fa" }
+perm_read  = { fg = "#cba6f7" }
+perm_write = { fg = "#f38ba8" }
+perm_exec  = { fg = "#a6e3a1" }
+
+# Progress
+progress_label  = { fg = "#cdd6f4", bold = true }
+progress_normal = { fg = "#89b4fa", bg = "#313244" }
+progress_error  = { fg = "#f38ba8", bg = "#313244" }
+
+# : }}}
+
+
+# : Which {{{
+
+[which]
+border          = { fg = "#b4befe" }
+cols            = 3
+mask            = { bg = "reset" }
+cand            = { fg = "#89dceb" }
+rest            = { fg = "#6c7086" }
+desc            = { fg = "#f9e2af" }
+separator       = "  "
+separator_style = { fg = "#585b70" }
+
+# : }}}
+
+
+# : Confirmation {{{
+
+[confirm]
+border     = { fg = "#b4befe" }
+title      = { fg = "#89b4fa", bold = true }
+body       = { fg = "#bac2de" }
+list       = { fg = "#bac2de" }
+btn_yes    = { fg = "#1e1e2e", bg = "#89b4fa", bold = true }
+btn_no     = { fg = "#a6adc8" }
+btn_labels = [ "  [Y]es  ", "  (N)o  " ]
+
+# : }}}
+
+
+# : Spotter {{{
+
+[spot]
+border = { fg = "#b4befe" }
+title  = { fg = "#89b4fa", bold = true }
+
+# Table
+tbl_col  = { fg = "#89b4fa" }
+tbl_cell = { fg = "#cdd6f4", bg = "#45475a" }
+
+# : }}}
+
+
+# : Notification {{{
+
+[notify]
+title_info  = { fg = "#a6e3a1" }
+title_warn  = { fg = "#f9e2af" }
+title_error = { fg = "#f38ba8" }
+
+# : }}}
+
+
+# : Picker {{{
+
+[pick]
+border   = { fg = "#b4befe" }
+active   = { fg = "#f9e2af", bold = true }
+inactive = { fg = "#bac2de" }
+
+# : }}}
+
+
+# : Input {{{
+
+[input]
+border   = { fg = "#b4befe" }
+title    = { fg = "#89b4fa" }
+value    = { fg = "#cdd6f4" }
+selected = { bg = "#45475a" }
+
+# : }}}
+
+
+# : Completion {{{
+
+[cmp]
+border   = { fg = "#b4befe" }
+active   = { fg = "#cdd6f4", bg = "#45475a" }
+inactive = { fg = "#bac2de" }
+
+# : }}}
+
+
+# : Task manager {{{
+
+[tasks]
+border  = { fg = "#b4befe" }
+title   = { fg = "#89b4fa" }
+hovered = { fg = "#f9e2af", bold = true }
+
+# : }}}
+
+
+# : Help menu {{{
+
+[help]
+border  = { fg = "#b4befe" }
+chord   = { fg = "#89dceb" }
+action  = { fg = "#bac2de" }
+hovered = { fg = "#cdd6f4", bg = "#45475a", bold = true }
+
+# : }}}
+
+
+# : File-specific styles {{{
+
+[filetype]
+rules = [
+	# Image
+	{ mime = "**/image/*", fg = "#f9e2af" },
+	# Media
+	{ mime = "**/{audio,video}/*", fg = "#f9e2af" },
+	# Archive
+	{ mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#f38ba8" },
+	# Document
+	{ mime = "**/application/{pdf,doc,rtf}", fg = "#89dceb" },
+	# Virtual file system
+	{ mime = "vfs/{absent,stale}", fg = "#6c7086" },
+	# Special file
+	{ url = "*", is = "orphan", fg = "#f38ba8", italic = true },
+	{ url = "*", is = "exec"  , fg = "#a6e3a1" },
+	# Dummy file
+	{ url = "*", is = "dummy", fg = "#f38ba8", italic = true },
+	{ url = "*/", is = "dummy", fg = "#f38ba8", italic = true },
+	# Fallback
+	{ url = "*/", fg = "#89b4fa" },
+	{ url = "*", fg = "#bac2de" },
+]
+
+# : }}}

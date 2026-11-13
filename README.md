@@ -2,6 +2,9 @@
 
 Dotfiles and setup for macOS (Apple Silicon).
 
+Theme: **Catppuccin Mocha**, with transparent backgrounds and mauve/lavender
+accents. See [theme settings and reload instructions](docs/theming.md).
+
 ## New Mac
 
 ```sh

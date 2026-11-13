@@ -96,16 +96,16 @@ zstyle ':completion:*' menu select
 zstyle ':completion:*' insert-tab false  # Tab on an empty line opens fzf-tab
 zstyle ':completion:*:default' list-colors ${(s.:.)LS_COLORS}
 
-# muted.nvim water (gruvbox: --color=bg+:#3c3836,bg:#282828,spinner:#8ec07c,hl:#83a598,fg:#d5c4a1,header:#83a598,info:#fabd2f,pointer:#8ec07c,marker:#8ec07c,fg+:#ebdbb2,prompt:#fabd2f,hl+:#83a598)
-zstyle ':fzf-tab:*' fzf-flags '--color=bg+:#2a3a4a,bg:#181c20,spinner:#7a9fa0,hl:#7aaac8,fg:#c0c8d0,header:#5880a8,info:#6a7888,pointer:#a8b8c8,marker:#7a9fa0,fg+:#eef3f8,prompt:#7aaac8,hl+:#7aaac8,border:#4a5a62,gutter:#181c20'
+# Catppuccin Mocha, with transparent main and gutter backgrounds.
+zstyle ':fzf-tab:*' fzf-flags '--color=bg+:#313244,bg:-1,spinner:#f5e0dc,hl:#89b4fa,fg:#cdd6f4,header:#89b4fa,info:#cba6f7,pointer:#f5e0dc,marker:#a6e3a1,fg+:#cdd6f4,prompt:#cba6f7,hl+:#89b4fa,border:#6c7086,gutter:-1'
 
 # ============================================================================
 # FZF CONFIGURATION
 # ============================================================================
 
 if command -v fzf >/dev/null 2>&1; then
-    # muted.nvim water
-    export FZF_DEFAULT_OPTS="--color=bg+:#2a3a4a,bg:#181c20,spinner:#7a9fa0,hl:#7aaac8,fg:#c0c8d0,header:#5880a8,info:#6a7888,pointer:#a8b8c8,marker:#7a9fa0,fg+:#eef3f8,prompt:#7aaac8,hl+:#7aaac8,border:#4a5a62,gutter:#181c20"
+    # Catppuccin Mocha
+    export FZF_DEFAULT_OPTS="--color=bg+:#313244,bg:-1,spinner:#f5e0dc,hl:#89b4fa,fg:#cdd6f4,header:#89b4fa,info:#cba6f7,pointer:#f5e0dc,marker:#a6e3a1,fg+:#cdd6f4,prompt:#cba6f7,hl+:#89b4fa,border:#6c7086,gutter:-1"
 
     # Gruvbox dark
     # export FZF_DEFAULT_OPTS="--color=bg+:#3c3836,bg:#282828,spinner:#8ec07c,hl:#83a598,fg:#d5c4a1,header:#83a598,info:#fabd2f,pointer:#8ec07c,marker:#8ec07c,fg+:#ebdbb2,prompt:#fabd2f,hl+:#83a598"
@@ -169,8 +169,8 @@ alias c='clear'
 # Graceful restart so "Reopen windows" stays off
 alias reboot="osascript -e 'tell application \"loginwindow\" to «event aevtrrst»'"
 alias rb='reboot'
-alias brew-update='~/MacDots/home/scripts/brew-update.sh'
-alias brew-clean='~/MacDots/home/scripts/brew-clean.sh'
+alias bup='~/MacDots/home/scripts/brew-update.sh'
+alias bclean='~/MacDots/home/scripts/brew-clean.sh'
 
 # Shell
 alias reload='exec zsh'
@@ -332,7 +332,7 @@ eval "$(starship init zsh)"
  fi
 
 # Bat Theme
-export BAT_THEME="muted-water"
+export BAT_THEME="Catppuccin Mocha"
 # export BAT_THEME="gruvbox-dark
 
 export NVM_DIR="$HOME/.nvm"

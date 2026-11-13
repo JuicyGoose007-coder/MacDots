@@ -15,6 +15,7 @@ alt - d      : /opt/homebrew/bin/skhd -k "ctrl - space"
 alt - v      : /opt/homebrew/bin/omniwmctl command open-command-palette clipboard
 alt - space  : /opt/homebrew/bin/omniwmctl command toggle-overview
 cmd - m      : open -a Messages
+shift + alt - w : open -a /Applications/floatpane.app
 alt - z      : open -na zen --env MOZ_DISABLE_SAFE_MODE_KEY=1 --args 
 
 # ─── Window Management ───

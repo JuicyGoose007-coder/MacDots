@@ -1,12 +1,11 @@
-palette = "muted_water"
+palette = "catppuccin_mocha"
 scan_timeout = 100
 add_newline = true
 
 # Two-line prompt, each module drawn as a rounded pill.
-# Colours are palette names, never hex: the [palettes.muted_water] block at
+# Colours are palette names, never hex: the [palettes.catppuccin_mocha] block at
 # the bottom is the single place to retheme the prompt (keep it in sync
-# with kitty/themes/muted-water.conf). Its base/mantle/crust/surface* are all
-# the terminal background, hence coloured pills with base-coloured text.
+# with kitty/themes/catppuccin-mocha.conf). Coloured pills use base-coloured text.
 
 # Modules listed explicitly, so $line_break has to be placed by hand.
 format = """\
@@ -163,45 +162,38 @@ symbol = "󰠳"
 style = "bg:yellow fg:base bold"
 format = "[](fg:yellow)[ $symbol $version ]($style)[](fg:yellow) "
 
-# muted.nvim water, mirroring kitty/themes/muted-water.conf.
-[palettes.muted_water]
-# Standard colors
-blue      = "#5880a8"
-red       = "#c34143"
-green     = "#6a8f90"
-yellow    = "#7888b8"
-cyan      = "#6a9aa8"
-magenta   = "#7888b8"
-white     = "#c0c8d0"
-black     = "#181c20"
-
-# Extended palette (Catppuccin-compatible names)
-rosewater = "#8f9cc8"
-flamingo  = "#d0605f"
-pink      = "#8f9cc8"
-mauve     = "#7888b8"
-maroon    = "#d0605f"
-peach     = "#8f9cc8"
-teal      = "#6a9aa8"
-sky       = "#88b4c0"
-sapphire  = "#7aaac8"
-lavender  = "#8f9cc8"
-
-# Text shades
-text      = "#c0c8d0"
-subtext1  = "#7a8898"
-subtext0  = "#5a6870"
-
-# Surface shades
-overlay2  = "#6a7888"
-overlay1  = "#6a7888"
-overlay0  = "#181c20"
-surface2  = "#181c20"
-surface1  = "#181c20"
-surface0  = "#181c20"
-base      = "#181c20"
-mantle    = "#181c20"
-crust     = "#181c20"
+# Catppuccin Mocha.
+[palettes.catppuccin_mocha]
+rosewater = "#f5e0dc"
+flamingo = "#f2cdcd"
+pink = "#f5c2e7"
+mauve = "#cba6f7"
+red = "#f38ba8"
+maroon = "#eba0ac"
+peach = "#fab387"
+yellow = "#f9e2af"
+green = "#a6e3a1"
+teal = "#94e2d5"
+sky = "#89dceb"
+sapphire = "#74c7ec"
+blue = "#89b4fa"
+lavender = "#b4befe"
+text = "#cdd6f4"
+subtext1 = "#bac2de"
+subtext0 = "#a6adc8"
+overlay2 = "#9399b2"
+overlay1 = "#7f849c"
+overlay0 = "#6c7086"
+surface2 = "#585b70"
+surface1 = "#45475a"
+surface0 = "#313244"
+base = "#1e1e2e"
+mantle = "#181825"
+crust = "#11111b"
+cyan = "#94e2d5"
+magenta = "#f5c2e7"
+white = "#bac2de"
+black = "#45475a"
 
 # Gruvbox dark, mirroring kitty/themes/gruvbox.conf.
 [palettes.gruvbox]

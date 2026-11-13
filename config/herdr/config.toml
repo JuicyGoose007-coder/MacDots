@@ -1,26 +1,26 @@
 onboarding = false
 
 [theme.custom]
-# muted.nvim water (gruvbox version saved in ~/.config/.theme-backup-gruvbox)
-accent = "#a8b8c8"
+# Catppuccin Mocha; reset backgrounds preserve terminal transparency.
+accent = "#cba6f7"
 panel_bg = "reset"
 sidebar_bg = "reset"
-active_row_bg = "#2a3a4a"
-selection_bg = "#2e4258"
-surface0 = "#242a30"
-surface1 = "#2e3d4f"
-surface_dim = "#0e1114"
-overlay0 = "#5a6870"
-overlay1 = "#a8b8c8"
-text = "#eef3f8"
-subtext0 = "#c0c8d0"
-mauve = "#7888b8"
-green = "#6a8f90"
-yellow = "#7888b8"
-red = "#c34143"
-blue = "#5880a8"
-teal = "#7a9fa0"
-peach = "#8f9cc8"
+active_row_bg = "#313244"
+selection_bg = "#45475a"
+surface0 = "#313244"
+surface1 = "#45475a"
+surface_dim = "#11111b"
+overlay0 = "#6c7086"
+overlay1 = "#7f849c"
+text = "#cdd6f4"
+subtext0 = "#a6adc8"
+mauve = "#cba6f7"
+green = "#a6e3a1"
+yellow = "#f9e2af"
+red = "#f38ba8"
+blue = "#89b4fa"
+teal = "#a6e3a1"
+peach = "#fab387"
 
 # Keys mirror ~/.config/tmux/tmux.conf where herdr has a matching action.
 [keys]
