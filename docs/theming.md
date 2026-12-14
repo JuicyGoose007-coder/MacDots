@@ -1,42 +1,54 @@
-# Catppuccin Mocha
+# Rosé Pine Moon
 
-The active theme is Catppuccin Mocha, with mauve/lavender accents. Existing
-layouts, fonts, keybindings, and rounded status pills are preserved.
+The active theme is Rosé Pine Moon: foam window borders, iris SketchyBar
+workspace highlights, and a rose accent in the tmux bar. Existing layouts,
+fonts, keybindings, and rounded status pills are preserved. The Rosé Pine
+(main) and Catppuccin Mocha files are kept alongside, so switching back is one
+line per app.
 
 | Component | Theme configuration |
 | --- | --- |
-| Neovim | `config/nvim/lua/plugins/course-theme.lua` |
-| Ghostty | `config/ghostty/themes/catppuccin-mocha` |
-| Kitty | `config/kitty/themes/catppuccin-mocha.conf` |
-| Starship | `palettes.catppuccin_mocha` in `config/starship/starship.toml` |
+| Neovim | `variant = "moon"` in `config/nvim/lua/colorscheme.lua` |
+| Ghostty | `config/ghostty/themes/rose-pine-moon` |
+| Kitty | `config/kitty/themes/rose-pine-moon.conf` |
+| Starship | `palettes.rose_pine_moon` in `config/starship/starship.toml` (one-line prompt laid out like the tmux bar; no other palettes) |
 | SketchyBar | `config/sketchybar/colors.sh` |
+| JankyBorders | `active_color` in `config/borders/bordersrc` |
 | OmniWM | Border, overview, and workspace accent colors in `config/omniwm/settings.toml` |
-| tmux | `config/tmux/themes/catppuccin-mocha.conf` |
-| Yazi | `config/yazi/flavors/catppuccin-mocha.yazi/` |
-| Superfile | Built-in `catppuccin-mocha` theme |
+| tmux | `config/tmux/themes/rose-pine-moon.conf` |
+| Yazi | `config/yazi/flavors/rose-pine-moon.yazi/` |
+| Superfile | Built-in `rose-pine-moon` theme |
 | Herdr | `theme.custom` in `config/herdr/config.toml` |
 | fzf / fzf-tab | `home/.zshrc` |
-| bat | `config/bat/config` and `config/bat/themes/Catppuccin Mocha.tmTheme` |
-| btop | `config/btop/themes/catppuccin_mocha.theme` |
-| Atuin | `config/atuin/themes/catppuccin-mocha-mauve.toml` |
+| bat | `config/bat/config` and `config/bat/themes/rose-pine-moon.tmTheme` |
+| btop | `config/btop/themes/rose-pine-moon.theme` |
+| Atuin | `config/atuin/themes/rose-pine-moon.toml` |
 | Lazygit | `config/lazygit/config.yml` |
 | Fastfetch | `config/fastfetch/config.jsonc` |
 
-Ghostty and Kitty retain 80% opacity and their existing blur. Terminal apps use
+Rosé Pine has no green. Where Catppuccin used green, the custom configs use
+pine (`#3e8fb0`).
+
+Ghostty runs at 90% opacity and Kitty at 80%, both with their existing blur,
+and both override the default foreground to pine (`#3e8fb0`). Terminal apps use
 the terminal's background wherever supported. Selections, graphs, and status
-pills retain colors so their state stays visible. Neovim's shared transparency
-override runs on every colorscheme change. SketchyBar and OmniWM's overview
-backdrop remain transparent.
+pills retain colors so their state stays visible. Neovim's colorscheme runs with
+`transparency = true`. SketchyBar and OmniWM's overview backdrop remain
+transparent. The Yazi flavor is our own Catppuccin layout recoloured, not the
+upstream one, which paints opaque backgrounds; its `tmtheme.xml` is upstream.
 
 Open a new shell to pick up fzf and bat environment changes. Ghostty reloads
 configuration with Cmd+Shift+comma; Kitty uses Ctrl+Shift+F5. Reopen terminal
 apps after changing their palettes. `bat cache --build` refreshes custom syntax
 themes; `install.sh link` also builds this cache and links Lazygit's macOS config.
 
-Upstream themes: [Kitty](https://github.com/catppuccin/kitty),
-[bat](https://github.com/catppuccin/bat),
-[btop](https://github.com/catppuccin/btop),
-[Atuin](https://github.com/catppuccin/atuin), and
-[Lazygit](https://github.com/catppuccin/lazygit).
+Upstream themes: [Ghostty](https://github.com/rose-pine/ghostty),
+[Kitty](https://github.com/rose-pine/kitty),
+[bat](https://github.com/rose-pine/tm-theme),
+[btop](https://github.com/rose-pine/btop),
+[Atuin](https://github.com/rose-pine/atuin),
+[Lazygit](https://github.com/rose-pine/lazygit),
+[fzf](https://github.com/rose-pine/fzf), and
+[Yazi](https://github.com/rose-pine/yazi) (syntax theme).
 Their MIT notices are retained in `theme-licenses/`.
-Custom components use the [Mocha palette](https://github.com/catppuccin/catppuccin).
+Custom components use the [Rosé Pine Moon palette](https://rosepinetheme.com/palette/).

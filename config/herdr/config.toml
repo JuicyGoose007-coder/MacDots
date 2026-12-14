@@ -1,26 +1,26 @@
 onboarding = false
 
 [theme.custom]
-# Catppuccin Mocha; reset backgrounds preserve terminal transparency.
-accent = "#cba6f7"
+# Rosé Pine Moon; reset backgrounds preserve terminal transparency.
+accent = "#c4a7e7"
 panel_bg = "reset"
 sidebar_bg = "reset"
-active_row_bg = "#313244"
-selection_bg = "#45475a"
-surface0 = "#313244"
-surface1 = "#45475a"
-surface_dim = "#11111b"
-overlay0 = "#6c7086"
-overlay1 = "#7f849c"
-text = "#cdd6f4"
-subtext0 = "#a6adc8"
-mauve = "#cba6f7"
-green = "#a6e3a1"
-yellow = "#f9e2af"
-red = "#f38ba8"
-blue = "#89b4fa"
-teal = "#a6e3a1"
-peach = "#fab387"
+active_row_bg = "#393552"
+selection_bg = "#44415a"
+surface0 = "#393552"
+surface1 = "#44415a"
+surface_dim = "#232136"
+overlay0 = "#6e6a86"
+overlay1 = "#6e6a86"
+text = "#e0def4"
+subtext0 = "#908caa"
+mauve = "#c4a7e7"
+green = "#3e8fb0"
+yellow = "#f6c177"
+red = "#eb6f92"
+blue = "#9ccfd8"
+teal = "#3e8fb0"
+peach = "#f6c177"
 
 # Keys mirror ~/.config/tmux/tmux.conf where herdr has a matching action.
 [keys]

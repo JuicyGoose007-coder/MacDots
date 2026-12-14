@@ -10,10 +10,9 @@ width = 5.0
 
 [borders.color]
 alpha = 1.0
-# Catppuccin Mocha mauve (#cba6f7), normalized RGB.
-blue = 0.968627
-green = 0.650980
-red = 0.796078
+blue = 0.847059
+green = 0.811765
+red = 0.611765
 
 [clipboard]
 historyEnabled = false
@@ -135,30 +134,29 @@ zoom = 1.0
 
 [overview.backdrop]
 alpha = 0.0
-blue = 0.180392
-green = 0.117647
-red = 0.117647
+blue = 0.211765
+green = 0.129412
+red = 0.137255
 
 [overview.windowBorders]
 
 [overview.windowBorders.hovered]
 alpha = 1.0
-blue = 0.980392
-green = 0.705882
-red = 0.537255
+blue = 0.847059
+green = 0.811765
+red = 0.611765
 
 [overview.windowBorders.normal]
 alpha = 0.6
-blue = 0.439216
-green = 0.356863
-red = 0.345098
+blue = 0.431373
+green = 0.321569
+red = 0.337255
 
 [overview.windowBorders.selected]
 alpha = 1.0
-# Catppuccin Mocha mauve (#cba6f7), normalized RGB.
-blue = 0.968627
-green = 0.650980
-red = 0.796078
+blue = 0.905882
+green = 0.654902
+red = 0.768627
 
 [quakeTerminal]
 animationDuration = 0.2
@@ -274,10 +272,9 @@ yOffset = 0.0
 
 [workspaceBar.accentColor]
 alpha = 1.0
-# Catppuccin Mocha mauve (#cba6f7), normalized RGB.
-blue = 0.968627
-green = 0.650980
-red = 0.796078
+blue = 0.905882
+green = 0.654902
+red = 0.768627
 
 [workspaceBar.iconOverrides]
 

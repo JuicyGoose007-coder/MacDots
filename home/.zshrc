@@ -96,18 +96,20 @@ zstyle ':completion:*' menu select
 zstyle ':completion:*' insert-tab false  # Tab on an empty line opens fzf-tab
 zstyle ':completion:*:default' list-colors ${(s.:.)LS_COLORS}
 
-# Catppuccin Mocha, with transparent main and gutter backgrounds.
-zstyle ':fzf-tab:*' fzf-flags '--color=bg+:#313244,bg:-1,spinner:#f5e0dc,hl:#89b4fa,fg:#cdd6f4,header:#89b4fa,info:#cba6f7,pointer:#f5e0dc,marker:#a6e3a1,fg+:#cdd6f4,prompt:#cba6f7,hl+:#89b4fa,border:#6c7086,gutter:-1'
+# Rosé Pine Moon with transparent main and gutter backgrounds
+zstyle ':fzf-tab:*' fzf-flags '--color=fg:#908caa,bg:-1,hl:#ea9a97,fg+:#e0def4,bg+:#393552,hl+:#ea9a97,border:#44415a,header:#3e8fb0,gutter:-1,spinner:#f6c177,info:#9ccfd8,pointer:#c4a7e7,marker:#eb6f92,prompt:#908caa'
 
 # ============================================================================
 # FZF CONFIGURATION
 # ============================================================================
 
 if command -v fzf >/dev/null 2>&1; then
-    # Catppuccin Mocha
-    export FZF_DEFAULT_OPTS="--color=bg+:#313244,bg:-1,spinner:#f5e0dc,hl:#89b4fa,fg:#cdd6f4,header:#89b4fa,info:#cba6f7,pointer:#f5e0dc,marker:#a6e3a1,fg+:#cdd6f4,prompt:#cba6f7,hl+:#89b4fa,border:#6c7086,gutter:-1"
+    # Rosé Pine Moon
+    export FZF_DEFAULT_OPTS="--color=fg:#908caa,bg:-1,hl:#ea9a97,fg+:#e0def4,bg+:#393552,hl+:#ea9a97,border:#44415a,header:#3e8fb0,gutter:-1,spinner:#f6c177,info:#9ccfd8,pointer:#c4a7e7,marker:#eb6f92,prompt:#908caa"
+    # Catppuccin Mocha (alternative theme)
+    # export FZF_DEFAULT_OPTS="--color=bg+:#313244,bg:-1,spinner:#f5e0dc,hl:#89b4fa,fg:#cdd6f4,header:#89b4fa,info:#cba6f7,pointer:#f5e0dc,marker:#a6e3a1,fg+:#cdd6f4,prompt:#cba6f7,hl+:#89b4fa,border:#6c7086,gutter:-1"
 
-    # Gruvbox dark
+    # Gruvbox Dark (alternative theme)
     # export FZF_DEFAULT_OPTS="--color=bg+:#3c3836,bg:#282828,spinner:#8ec07c,hl:#83a598,fg:#d5c4a1,header:#83a598,info:#fabd2f,pointer:#8ec07c,marker:#8ec07c,fg+:#ebdbb2,prompt:#fabd2f,hl+:#83a598"
 
     # Carbon (alternative theme)
@@ -331,9 +333,18 @@ eval "$(starship init zsh)"
      fi
  fi
 
-# Bat Theme
-export BAT_THEME="Catppuccin Mocha"
-# export BAT_THEME="gruvbox-dark
+# ============================================================================
+# BAT CONFIGURATION
+# ============================================================================
+
+export BAT_THEME="rose-pine-moon"
+# export BAT_THEME="rose-pine"
+# export BAT_THEME="Catppuccin Mocha"
+# export BAT_THEME="gruvbox-dark"
+
+# ============================================================================
+# NVM CONFIGURATION
+# ============================================================================
 
 export NVM_DIR="$HOME/.nvm"
 # Load NVM only when a Node command is first used in this shell.

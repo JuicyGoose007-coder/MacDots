@@ -2,7 +2,7 @@
 
 Dotfiles and setup for macOS (Apple Silicon).
 
-Theme: **Catppuccin Mocha**, with transparent backgrounds and mauve/lavender
+Theme: **Rosé Pine Moon**, with transparent backgrounds and iris/rose
 accents. See [theme settings and reload instructions](docs/theming.md).
 
 ## New Mac

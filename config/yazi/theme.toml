@@ -1,7 +1,7 @@
 # Colours live in flavors/<name>.yazi (kept in sync with kitty/themes/).
 # Swap the active pair to change theme.
 [flavor]
-dark  = "catppuccin-mocha"
-light = "catppuccin-mocha"
+dark  = "rose-pine-moon"
+light = "rose-pine-moon"
 # dark  = "gruvbox"
 # light = "gruvbox"

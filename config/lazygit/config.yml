@@ -1,31 +1,44 @@
-# Catppuccin Mocha (mauve); main background inherits terminal transparency.
-# https://github.com/catppuccin/lazygit
+# Rosé Pine Moon; main background inherits terminal transparency.
+# https://github.com/rose-pine/lazygit
 gui:
   theme:
     activeBorderColor:
-      - '#cba6f7'
+      - "#3e8fb0"
       - bold
+
     inactiveBorderColor:
-      - '#a6adc8'
+      - "#6e6a86"
+
     searchingActiveBorderColor:
-      - '#f9e2af'
+      - "#ea9a97"
+      - bold
+
     optionsTextColor:
-      - '#89b4fa'
+      - "#9ccfd8"
+
     selectedLineBgColor:
-      - '#313244'
+      - "#3e8fb0"
+
     inactiveViewSelectedLineBgColor:
-      - '#6c7086'
+      - "#393552"
+      - bold
+
     cherryPickedCommitFgColor:
-      - '#cba6f7'
+      - "#2a273f"
+
     cherryPickedCommitBgColor:
-      - '#45475a'
+      - "#ea9a97"
+
     markedBaseCommitFgColor:
-      - '#89b4fa'
+      - "#9ccfd8"
+
     markedBaseCommitBgColor:
-      - '#f9e2af'
+      - "#f6c177"
+
     unstagedChangesColor:
-      - '#f38ba8'
+      - "#eb6f92"
+
     defaultFgColor:
-      - '#cdd6f4'
+      - "#e0def4"
     authorColors:
-      '*': '#b4befe'
+      '*': '#c4a7e7'
