@@ -95,6 +95,8 @@ brew "yaml-language-server"
 brew "yazi"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
+# Blazingly fast Zsh syntax highlighter
+brew "zsh-patina"
 # Simple hotkey-daemon for macOS.
 brew "asmvik/formulae/skhd"
 # Custom macOS statusbar with shell plugin, interaction and graph support

@@ -36,9 +36,9 @@ setopt SHARE_HISTORY
 setopt EXTENDED_HISTORY
 setopt HIST_REDUCE_BLANKS
 
-# True if the line's first word is a real command or directory (AUTO_CD)
+# Check whether the first word is a command or an AUTO_CD directory
 _is_real_cmd() {
-  local cmd=${${(zA)1}[1]}  # (A) keeps a one-word line from indexing letters
+  local cmd=${${(zA)1}[1]}  # Keep a single word from being indexed as letters
   whence -- "$cmd" >/dev/null || [[ -d ${~cmd} ]]
 }
 
@@ -47,22 +47,23 @@ zshaddhistory() {
 }
 
 # ============================================================================
-# PLUGINS & TOOLS (via Zinit)
+# PLUGINS & TOOLS
 # ============================================================================
 
 zinit ice depth=1 wait"!" lucid atload'zvm_init'
 zinit light jeffreytse/zsh-vi-mode
 
-zinit ice wait lucid
-zinit light zdharma-continuum/fast-syntax-highlighting
+# zinit ice wait lucid
+# zinit light zdharma-continuum/fast-syntax-highlighting
 
-# Deja keys: Ctrl+E accepts (ghostty and kitty map Cmd+E to it), Ctrl+N cycles; Tab stays with zsh completion
+# Deja: Ctrl+E accepts suggestions; Ctrl+N cycles suggestions
+# Ghostty and Kitty map Cmd+E to Ctrl+E; Tab uses zsh completion
 export DEJA_ACCEPT_KEY='^E'
 export DEJA_CYCLE_KEY='^N'
-export DEJA_TOGGLE_KEY=''  # leave Ctrl+X free for ^X^K / ^X^L
+export DEJA_TOGGLE_KEY=''  # Reserve Ctrl+X for Ctrl+X Ctrl+K and Ctrl+X Ctrl+L
 
-# Deja records commands itself and ignores zshaddhistory, so extend its
-# private ignore check to skip typos too. Re-check after deja updates.
+# Filter typos from Deja history, which bypasses zshaddhistory
+# Recheck this private function override after Deja updates
 _deja_skip_typos() {
   (( $+functions[_deja_history_ignored] )) || return
   functions[_deja_history_ignored_orig]=$functions[_deja_history_ignored]
@@ -122,7 +123,7 @@ fi
 # KEYBINDINGS & SHORTCUTS
 # ============================================================================
 
-# Re-apply custom keybindings after zsh-vi-mode initialises
+# Apply custom keybindings after zsh-vi-mode initializes
 function zvm_after_init {
   export VIM_INSERT="I"
 
@@ -146,9 +147,10 @@ function zvm_after_init {
 # ALIASES
 # ============================================================================
 
-# Sudo
+# Sudo alias expansion
 alias sudo='sudo '
 
+# Directory listings
 if command -v nls >/dev/null 2>&1; then
     alias ls='nls'
     alias ll='nls -la'
@@ -173,11 +175,12 @@ alias reboot="osascript -e 'tell application \"loginwindow\" to «event aevtrrst
 alias rb='reboot'
 alias bup='~/MacDots/home/scripts/brew-update.sh'
 alias bclean='~/MacDots/home/scripts/brew-clean.sh'
+alias ff='fastfetch'
 
 # Shell
 alias reload='exec zsh'
 
-# Programs
+# Neovim & Git
 alias nv='nvim'
 alias g='git'
 alias gs='git status'
@@ -188,43 +191,38 @@ alias gpl='git pull'
 alias gl='git log --oneline'
 alias gd='git diff'
 
-# Lazygit
+# LazyGit
 alias lg='lazygit'
 
-# Tmux
+# tmux
 alias tn='tmux new-session -A -s'
 alias tl='tmux list-sessions'
 alias ta='tmux attach-session -t'
 alias td='tmux detach'
 alias tk='tmux kill-session -t'
 
-# Herdr
-alias hn='herdr --session'
-alias hl='herdr session list'
-alias hk='herdr session stop'
-alias hdel='herdr session delete'
+# Zshrc
+alias zshrc='nvim ~/.zshrc'
 
 # ============================================================================
 # FUNCTIONS
 # ============================================================================
 
+# Create a directory and enter it
 mkcd() {
     mkdir -p "$1" && builtin cd "$1"
 }
 
-# Open a directory in oil.nvim.
-oil() {
-    nvim "${1:-.}"
-}
-
-# Fuzzy-pick processes (Tab to multi-select) and kill them. Optional signal: fkill 9
+# Select and kill processes with fzf; Tab selects multiple processes
+# Usage: fkill [signal]
 fkill() {
     local pids
     pids=$(ps -ef | sed 1d | fzf -m --header="kill -${1:-15}" | awk '{print $2}')
     [[ -n $pids ]] && echo "$pids" | xargs kill -"${1:-15}"
 }
 
-# Kill whatever is listening on a port: killport 3000
+# Kill processes listening on a TCP port
+# Usage: killport 3000
 killport() {
     local pids
     pids=$(lsof -ti tcp:"$1" -sTCP:LISTEN)
@@ -235,6 +233,7 @@ killport() {
     fi
 }
 
+# Extract an archive based on its file extension
 extract() {
     if [[ -f $1 ]]; then
         case $1 in
@@ -272,22 +271,21 @@ unsetopt BEEP
 # PATH CONFIGURATION
 # ============================================================================
 
-# Homebrew first, so its bin/sbin beat /usr/bin (path_helper appends them last)
+# Prioritize Homebrew bin/sbin over /usr/bin after path_helper runs
 [[ -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv)"
 
 [[ -d "$HOME/.local/bin" ]] && export PATH="$HOME/.local/bin:$PATH"
 [[ -d "$HOME/bin" ]] && export PATH="$HOME/bin:$PATH"
 [[ -d "$HOME/scripts" ]] && export PATH="$HOME/scripts:$PATH"
 
-# Rust via Homebrew rustup (keg-only). Appended so Homebrew's rust-analyzer
-# wins over rustup's proxy of the same name.
+# Append Homebrew rustup and Cargo paths so Homebrew rust-analyzer takes priority
 [[ -d "/opt/homebrew/opt/rustup/bin" ]] && export PATH="$PATH:/opt/homebrew/opt/rustup/bin"
 [[ -d "$HOME/.cargo/bin" ]] && export PATH="$PATH:$HOME/.cargo/bin"
 
-# Java via Homebrew openjdk (keg-only); /usr/bin/java is a stub without it
+# Use Homebrew OpenJDK instead of the /usr/bin/java stub
 [[ -d "/opt/homebrew/opt/openjdk/bin" ]] && export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
 
-# .NET (Homebrew) and its global tools, e.g. csharp-ls
+# Configure Homebrew .NET and global tools such as csharp-ls
 [[ -d "/opt/homebrew/opt/dotnet/libexec" ]] && export DOTNET_ROOT="/opt/homebrew/opt/dotnet/libexec"
 [[ -d "$HOME/.dotnet/tools" ]] && export PATH="$PATH:$HOME/.dotnet/tools"
 
@@ -295,6 +293,7 @@ unsetopt BEEP
 # FINAL SETUP
 # ============================================================================
 
+# Export the current vi mode for the prompt
 function zvm_after_select_vi_mode {
   unset VIM_NORMAL VIM_INSERT VIM_VISUAL
   case $ZVM_MODE in
@@ -305,17 +304,11 @@ function zvm_after_select_vi_mode {
   esac
 }
 
-# if [[ -o interactive ]]; then
-#     if [[ -z "$TMUX" ]]; then
-#         fastfetch
-#     elif [[ "$(tmux display -p '#{pane_index}')" == "$(tmux show -gv pane-base-index)" ]]; then
-#         fastfetch
-#     fi
-# fi
-
+# Starship prompt
 export STARSHIP_CONFIG=~/.config/starship/starship.toml
 eval "$(starship init zsh)"
 
+# Local overrides
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
 
 # Generated for envman. Do not edit.
@@ -347,7 +340,7 @@ export BAT_THEME="rose-pine-moon"
 # ============================================================================
 
 export NVM_DIR="$HOME/.nvm"
-# Load NVM only when a Node command is first used in this shell.
+# Load NVM when nvm, node, npm, or npx is first used
 if [[ -s "$NVM_DIR/nvm.sh" ]]; then
     _load_nvm() {
         unfunction nvm node npm npx
@@ -360,3 +353,15 @@ if [[ -s "$NVM_DIR/nvm.sh" ]]; then
     npm() { _load_nvm npm "$@"; }
     npx() { _load_nvm npx "$@"; }
 fi
+
+# ============================================================================
+# ZSH-PATINA INTEGRATION
+# ============================================================================
+
+# Activate after vi-mode installs its widgets to avoid recursive redraw hooks
+_init_zsh_patina() {
+    if command -v zsh-patina >/dev/null 2>&1; then
+        eval "$(zsh-patina activate)"
+    fi
+}
+zvm_after_init_commands+=(_init_zsh_patina)
