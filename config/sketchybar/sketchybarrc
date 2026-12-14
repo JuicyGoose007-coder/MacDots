@@ -43,14 +43,42 @@ default=(
 )
 sketchybar --default "${default[@]}"
 
+##### Workspaces #####
+# Both WMs are supported while AeroSpace is on trial (home/scripts/wm-switch.sh).
+# AeroSpace reloads sketchybar from its after-startup-command, so at login
+# it doesn't matter which of the two starts first.
+
+sketchybar --add event omniwm_update \
+           --add event aerospace_update
+
+if pgrep -xq AeroSpace; then
+  ##### AeroSpace Workspaces #####
+  # One pill per persistent workspace in aerospace/aerospace.toml.
+  # aerospace_workspaces.sh mirrors workspaces.sh below.
+  AEROSPACE=/opt/homebrew/bin/aerospace
+  for sid in $("$AEROSPACE" list-workspaces --all); do
+    workspace=(
+      icon="$sid"
+      icon.padding_left=10
+      icon.padding_right=10
+      label.drawing=off
+      label.padding_left=0
+      click_script="$AEROSPACE workspace $sid"
+    )
+    sketchybar --add item ws."$sid" left --set ws."$sid" "${workspace[@]}"
+  done
+  sketchybar --add item workspaces left \
+             --set workspaces drawing=off script="$PLUGIN_DIR/aerospace_workspaces.sh" \
+             --subscribe workspaces aerospace_update display_change system_woke
+  pkill -f "omniwmctl watch .*omniwm_update" 2>/dev/null
+else
+
 ##### OmniWM Workspaces #####
 # One pill per workspace defined in omniwm/settings.toml, labelled with its
 # displayName. workspaces.sh handles highlighting, pinning and which
 # monitor's bar each pill is drawn on.
 
 OMNIWMCTL=/Applications/OmniWM.app/Contents/MacOS/omniwmctl
-
-sketchybar --add event omniwm_update
 
 # At login OmniWM may start after sketchybar; wait up to 60s for its IPC.
 for _ in $(seq 60); do
@@ -83,13 +111,15 @@ pkill -f "omniwmctl watch .*omniwm_update" 2>/dev/null
 nohup "$OMNIWMCTL" watch focus,active-workspace,workspace-bar,windows-changed,display-changed \
   --reconnect --exec sketchybar --trigger omniwm_update >/dev/null 2>&1 &
 
+fi
+
 ##### Left Items #####
 
 sketchybar --add item front_app left \
            --set front_app icon.drawing=off label.color=$BASE \
                  label.padding_left=12 label.padding_right=12 \
                  background.color=$CYAN script="$PLUGIN_DIR/front_app.sh" \
-           --subscribe front_app front_app_switched omniwm_update
+           --subscribe front_app front_app_switched omniwm_update aerospace_update
 
 ##### Center Items #####
 

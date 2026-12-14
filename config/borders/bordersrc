@@ -1,0 +1,15 @@
+#!/bin/bash
+# JankyBorders — focus border for AeroSpace (OmniWM draws its own).
+# Started by aerospace.toml's after-startup-command; wm-switch.sh stops it.
+# Same look as OmniWM's border: Rosé Pine foam (OmniWM used 5pt).
+# Apply changes: run this file, or `borders` with new options (it updates live).
+
+options=(
+  style=round
+  width=8.0
+  hidpi=on
+  active_color=0xff9ccfd8   # foam
+  inactive_color=0x00000000 # no border on unfocused windows
+)
+
+borders "${options[@]}"

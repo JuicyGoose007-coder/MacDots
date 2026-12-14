@@ -1,5 +1,6 @@
 tap "asmvik/formulae", "https://github.com/asmvik/homebrew-formulae.git", trusted: true
 tap "felixkratz/formulae", "https://github.com/FelixKratz/homebrew-formulae", trusted: true
+tap "nikitabobko/tap"
 # Improved shell history for zsh, bash, fish and nushell
 brew "atuin"
 # Language Server for Bash
@@ -98,6 +99,8 @@ brew "zoxide"
 brew "asmvik/formulae/skhd"
 # Custom macOS statusbar with shell plugin, interaction and graph support
 brew "felixkratz/formulae/sketchybar"
+# Window border system for macOS (focus border under AeroSpace)
+brew "felixkratz/formulae/borders"
 # Terminal-based AI coding assistant
 cask "claude-code"
 # Voice and text chat software
@@ -112,6 +115,8 @@ cask "ghostty"
 cask "kitty"
 # Tiling window manager
 cask "omniwm"
+# i3-like tiling window manager (on trial; see home/scripts/wm-switch.sh)
+cask "nikitabobko/tap/aerospace"
 # Open-source code editor
 cask "visual-studio-code"
 # Gecko based web browser

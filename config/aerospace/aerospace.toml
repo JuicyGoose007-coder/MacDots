@@ -1,0 +1,281 @@
+# AeroSpace — trial replacement for OmniWM (see home/scripts/wm-switch.sh).
+# Bindings mirror config/skhd/skhdrc (Mod = Option/alt). skhd is stopped while
+# AeroSpace runs, so app launchers live here too.
+#
+# AeroSpace is an i3-style tree tiler, not a niri scrolling layout, so the
+# column-only OmniWM commands (cycle-size, center-column, column-first/last,
+# overview, clipboard palette) have no equivalent and are left out.
+#
+# Reload: alt-shift-; then esc (or `aerospace reload-config`)
+# Docs:   https://nikitabobko.github.io/AeroSpace/guide
+
+config-version = 2
+
+# wm-switch.sh manages the login item so switching back to OmniWM is clean.
+start-at-login = false
+auto-reload-config = true
+
+# Replaces omniwm/scripts/login.sh: redraw the bar, land on Main.
+after-startup-command = [
+  'exec-and-forget sketchybar --reload',
+  'exec-and-forget /opt/homebrew/bin/borders',
+  'exec-and-forget $HOME/.config/aerospace/dwindle.sh',
+  'workspace 1',
+]
+
+# Keep sketchybar's workspace pills in sync (plugins/aerospace_workspaces.sh).
+exec-on-workspace-change = [
+  '/bin/bash',
+  '-c',
+  'sketchybar --trigger aerospace_update FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE',
+]
+on-focus-changed = [
+  'move-mouse window-lazy-center',
+  'exec-and-forget sketchybar --trigger aerospace_update',
+]
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+
+focus-follows-mouse.enabled = true
+
+# Off for dwindle.sh: flatten would undo its splits, and opposite-orientation
+# would override the split direction it picks from the window's shape.
+enable-normalization-flatten-containers = false
+enable-normalization-opposite-orientation-for-nested-containers = false
+accordion-padding = 30
+default-root-container-layout = 'tiles'
+default-root-container-orientation = 'auto'
+automatically-unhide-macos-hidden-apps = false
+
+key-mapping.preset = 'qwerty'
+
+# Same workspaces as omniwm/settings.toml (1=Main, 2=Media, 9=Discord).
+persistent-workspaces = ['1', '2', '3', '4', '5', '6', '7', '8', '9']
+
+# Same gaps as OmniWM; top leaves room for sketchybar (36px).
+[gaps]
+inner.horizontal = 10
+inner.vertical = 10
+outer.left = 21
+outer.right = 21
+outer.bottom = 21
+outer.top = 52
+
+# OmniWM pinned everything to the main display except Discord.
+[workspace-to-monitor-force-assignment]
+1 = 'main'
+2 = 'main'
+3 = 'main'
+4 = 'main'
+5 = 'main'
+6 = 'main'
+7 = 'main'
+8 = 'main'
+9 = ['ZOWIE', 'secondary', 'main']
+
+[mode.main.binding]
+# ─── Applications ───
+alt-enter = 'exec-and-forget open -na Ghostty'
+alt-b = 'exec-and-forget open -na Firefox --env MOZ_DISABLE_SAFE_MODE_KEY=1 --args -P main --new-window'
+alt-s = 'exec-and-forget open -na Ghostty --args -e /opt/homebrew/bin/yazi'
+alt-shift-enter = 'exec-and-forget open -na kitty'
+alt-shift-s = 'exec-and-forget open -na kitty --args /opt/homebrew/bin/yazi'
+alt-e = 'exec-and-forget open "$HOME"'
+alt-d = '''exec-and-forget osascript -e 'delay 0.15' -e 'tell application "System Events" to keystroke space using command down' '''
+alt-r = 'exec-and-forget open -na Rex'
+# alt-d = 'exec-and-forget /opt/homebrew/bin/skhd -k "cmd - space"'
+alt-a = '''exec-and-forget (pgrep -x ghostty >/dev/null || open -ga Ghostty --args --initial-window=false) && osascript -e '
+repeat 30 times
+    set ghosttyPID to do shell script "/usr/bin/pgrep -nx ghostty || true"
+    if ghosttyPID is not "" then
+        set ghosttyPID to ghosttyPID as integer
+        tell application "System Events" to tell (first application process whose unix id is ghosttyPID)
+            if exists menu item "Quick Terminal" of menu "View" of menu bar 1 then
+                click menu item "Quick Terminal" of menu "View" of menu bar 1
+                delay 0.25
+                if exists (first window whose subrole is "AXFloatingWindow") then
+                    set frontmost to true
+                    perform action "AXRaise" of (first window whose subrole is "AXFloatingWindow")
+                end if
+                return
+            end if
+        end tell
+    end if
+    delay 0.1
+end repeat
+error "Ghostty Quick Terminal menu is unavailable"' '''
+
+cmd-m = 'exec-and-forget open -a Messages'
+alt-shift-w = 'exec-and-forget open -a /Applications/floatpane.app'
+alt-z = 'exec-and-forget open -na zen --env MOZ_DISABLE_SAFE_MODE_KEY=1 --args'
+# ─── Window Management ───
+alt-q = '''exec-and-forget result=$(osascript -e '
+set ghosttyPID to do shell script "/usr/bin/pgrep -nx ghostty || true"
+if ghosttyPID is not "" then
+    set ghosttyPID to ghosttyPID as integer
+    tell application "System Events" to tell (first application process whose unix id is ghosttyPID)
+        if exists (first window whose subrole is "AXFloatingWindow") then
+            click menu item "Quick Terminal" of menu "View" of menu bar 1
+            return "dismissed"
+        end if
+    end tell
+end if
+return "close-window"') && if [ "$result" = close-window ]; then /opt/homebrew/bin/aerospace close --quit-if-last-window; fi'''
+alt-shift-q = 'exec-and-forget $HOME/.local/bin/quitall'
+alt-f = 'fullscreen'
+alt-shift-f = 'fullscreen --no-outer-gaps'
+alt-shift-t = 'layout floating tiling'
+alt-w = 'layout accordion tiles' # closest to OmniWM tabbed column
+alt-slash = 'layout tiles horizontal vertical'
+alt-shift-b = 'balance-sizes'
+alt-tab = 'focus-back-and-forth'
+
+# ─── Focus Navigation (alt-k is "previous workspace", as in skhdrc) ───
+alt-left = 'focus left'
+alt-down = 'focus down'
+alt-up = 'focus up'
+alt-right = 'focus right'
+alt-h = 'focus left'
+alt-j = 'focus down'
+alt-k = 'focus up'
+alt-l = 'focus right'
+
+# ─── Window Movement ───
+alt-shift-left = 'move left'
+alt-shift-down = 'move down'
+alt-shift-up = 'move up'
+alt-shift-right = 'move right'
+alt-shift-h = 'move left'
+alt-shift-j = 'move down'
+alt-shift-k = 'move up'
+alt-shift-l = 'move right'
+
+# ─── Join (≈ OmniWM consume/expel) ───
+alt-leftSquareBracket = 'join-with left'
+alt-rightSquareBracket = 'join-with right'
+alt-period = 'flatten-workspace-tree'
+
+# ─── Monitor Navigation ───
+ctrl-alt-left = 'focus-monitor --wrap-around prev'
+ctrl-alt-right = 'focus-monitor --wrap-around next'
+ctrl-alt-h = 'focus-monitor --wrap-around prev'
+ctrl-alt-j = 'focus-monitor --wrap-around next'
+ctrl-alt-k = 'focus-monitor --wrap-around prev'
+ctrl-alt-l = 'focus-monitor --wrap-around next'
+ctrl-cmd-tab = 'focus-monitor --wrap-around next'
+
+# ─── Move to Monitor ───
+ctrl-alt-shift-left = 'move-node-to-monitor --focus-follows-window left'
+ctrl-alt-shift-down = 'move-node-to-monitor --focus-follows-window down'
+ctrl-alt-shift-up = 'move-node-to-monitor --focus-follows-window up'
+ctrl-alt-shift-right = 'move-node-to-monitor --focus-follows-window right'
+ctrl-alt-shift-h = 'move-node-to-monitor --focus-follows-window left'
+ctrl-alt-shift-j = 'move-node-to-monitor --focus-follows-window down'
+ctrl-alt-shift-k = 'move-node-to-monitor --focus-follows-window up'
+ctrl-alt-shift-l = 'move-node-to-monitor --focus-follows-window right'
+
+# ─── Workspace Navigation ───
+alt-pageDown = 'workspace --wrap-around next'
+alt-pageUp = 'workspace --wrap-around prev'
+alt-u = 'workspace --wrap-around next'
+alt-semicolon = 'workspace --wrap-around prev'
+ctrl-alt-down = 'move-node-to-workspace --focus-follows-window --wrap-around next'
+ctrl-alt-up = 'move-node-to-workspace --focus-follows-window --wrap-around prev'
+ctrl-alt-u = 'move-node-to-workspace --focus-follows-window --wrap-around next'
+ctrl-alt-i = 'move-node-to-workspace --focus-follows-window --wrap-around prev'
+ctrl-alt-tab = 'workspace-back-and-forth'
+
+# ─── Named Workspaces (1=Main, 2=Media, 3, 4-8, 9=Discord) ───
+alt-m = 'workspace 1'
+alt-g = 'workspace 2'
+alt-n = 'workspace 3'
+alt-1 = 'workspace 1'
+alt-2 = 'workspace 2'
+alt-3 = 'workspace 3'
+alt-4 = 'workspace 4'
+alt-5 = 'workspace 5'
+alt-6 = 'workspace 6'
+alt-7 = 'workspace 7'
+alt-8 = 'workspace 8'
+alt-9 = 'workspace 9'
+alt-i = 'workspace 9'
+
+alt-shift-m = 'move-node-to-workspace --focus-follows-window 1'
+alt-shift-g = 'move-node-to-workspace --focus-follows-window 2'
+alt-shift-n = 'move-node-to-workspace --focus-follows-window 3'
+alt-shift-1 = 'move-node-to-workspace --focus-follows-window 1'
+alt-shift-2 = 'move-node-to-workspace --focus-follows-window 2'
+alt-shift-3 = 'move-node-to-workspace --focus-follows-window 3'
+alt-shift-4 = 'move-node-to-workspace --focus-follows-window 4'
+alt-shift-5 = 'move-node-to-workspace --focus-follows-window 5'
+alt-shift-6 = 'move-node-to-workspace --focus-follows-window 6'
+alt-shift-7 = 'move-node-to-workspace --focus-follows-window 7'
+alt-shift-8 = 'move-node-to-workspace --focus-follows-window 8'
+alt-shift-9 = 'move-node-to-workspace --focus-follows-window 9'
+alt-shift-i = 'move-node-to-workspace --focus-follows-window 9'
+
+# ─── Sizing ───
+alt-minus = 'resize width -50'
+alt-equal = 'resize width +50'
+alt-shift-minus = 'resize height -50'
+alt-shift-equal = 'resize height +50'
+
+# ─── Screenshots ───
+alt-p = '''exec-and-forget f="$HOME/Pictures/Screenshots/Screenshot-area-$(date +%Y%m%d-%H%M%S).png"; /usr/sbin/screencapture -i -s "$f" && [ -s "$f" ] && /usr/bin/osascript -e 'on run argv' -e 'set the clipboard to (read (POSIX file (item 1 of argv)) as «class PNGf»)' -e 'end run' "$f"'''
+ctrl-shift-p = '''exec-and-forget f="$HOME/Pictures/Screenshots/Screenshot-full-$(date +%Y%m%d-%H%M%S).png"; /usr/sbin/screencapture "$f" && [ -s "$f" ] && /usr/bin/osascript -e 'on run argv' -e 'set the clipboard to (read (POSIX file (item 1 of argv)) as «class PNGf»)' -e 'end run' "$f"'''
+ctrl-shift-w = '''exec-and-forget f="$HOME/Pictures/Screenshots/Screenshot-window-$(date +%Y%m%d-%H%M%S).png"; /usr/sbin/screencapture -i -w "$f" && [ -s "$f" ] && /usr/bin/osascript -e 'on run argv' -e 'set the clipboard to (read (POSIX file (item 1 of argv)) as «class PNGf»)' -e 'end run' "$f"'''
+# alt-p = 'exec-and-forget $HOME/.config/skhd/screenshot.sh -i'
+# ctrl-shift-p = 'exec-and-forget $HOME/.config/skhd/screenshot.sh'
+# ctrl-shift-w = 'exec-and-forget $HOME/.config/skhd/screenshot.sh --focused-window'
+
+# ─── Power ───
+alt-shift-p = 'exec-and-forget pmset displaysleepnow'
+
+alt-shift-semicolon = 'mode service'
+
+[mode.service.binding]
+esc = ['reload-config', 'mode main']
+r = ['flatten-workspace-tree', 'mode main']
+f = ['layout floating tiling', 'mode main']
+backspace = ['close-all-windows-but-current', 'mode main']
+alt-shift-h = ['join-with left', 'mode main']
+alt-shift-j = ['join-with down', 'mode main']
+alt-shift-k = ['join-with up', 'mode main']
+alt-shift-l = ['join-with right', 'mode main']
+
+# ─── Window rules (ported from omniwm appRules) ───
+[[on-window-detected]]
+if.app-id = 'com.apple.Music'
+run = 'move-node-to-workspace --focus-follows-window 2'
+
+[[on-window-detected]]
+if.app-id = 'com.hnc.Discord'
+run = 'move-node-to-workspace --focus-follows-window 9'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.finder'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.calculator'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'us.zoom.xos'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'org.mozilla.firefox'
+if.window-title-regex-substring = 'Picture-in-Picture'
+run = 'layout floating'
+
+# Ghostty's native tabs/quick terminal confuse AeroSpace's window detection;
+# force normal windows to tile (recommended in the AeroSpace docs).
+[[on-window-detected]]
+if.app-id = 'com.mitchellh.ghostty'
+run = 'layout tiling'
+
+# Rex disables its traffic-light buttons, so AeroSpace's dialog heuristic
+# floats it and new tiled windows land on top. Force it into the tiling tree.
+[[on-window-detected]]
+if.app-id = 'com.superlogical.rex'
+run = 'layout tiling'

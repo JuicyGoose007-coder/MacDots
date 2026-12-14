@@ -12,9 +12,15 @@ OMNIWMCTL=/Applications/OmniWM.app/Contents/MacOS/omniwmctl
 front="$(lsappinfo info -only bundleid "$(lsappinfo front)" \
          | sed -n 's/.*bundleID="\(.*\)".*/\1/p')"
 
-app="$("$OMNIWMCTL" query focused-window --format json 2>/dev/null \
-       | jq -r --arg front "$front" '.result.payload.window.app
-                                     | select(.bundleId == $front) | .name')"
+if pgrep -xq AeroSpace; then
+  app="$(/opt/homebrew/bin/aerospace list-windows --focused \
+           --format '%{app-bundle-id}%{tab}%{app-name}' 2>/dev/null \
+         | awk -F'\t' -v front="$front" '$1 == front {print $2}')"
+else
+  app="$("$OMNIWMCTL" query focused-window --format json 2>/dev/null \
+         | jq -r --arg front "$front" '.result.payload.window.app
+                                       | select(.bundleId == $front) | .name')"
+fi
 
 if [ -n "$app" ]; then
   sketchybar --set "$NAME" drawing=on label="$app"
