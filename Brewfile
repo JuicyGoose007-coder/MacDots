@@ -76,12 +76,18 @@ brew "tmux"
 brew "tree"
 # Parser generator tool
 brew "tree-sitter-cli"
+# Language server for Tailwind CSS
+brew "tailwindcss-language-server"
 # Language Server Protocol implementation for TypeScript wrapping tsserver
 brew "typescript-language-server"
 # Extremely fast Python package installer and resolver, written in Rust
 brew "uv"
+# LSP wrapper for the TypeScript extension from VSCode
+brew "vtsls"
 # Language servers for HTML, CSS, JavaScript, and JSON extracted from vscode
 brew "vscode-langservers-extracted"
+# Vue language server (Volar)
+brew "vue-language-server"
 # Language Server for Yaml Files
 brew "yaml-language-server"
 # Blazing fast terminal file manager written in Rust, based on async I/O
