@@ -13,7 +13,8 @@ curl -fsSL https://raw.githubusercontent.com/JuicyGoose007-coder/MacDots/main/bo
 
 This installs the Xcode Command Line Tools and Homebrew, clones this repo to
 `~/MacDots`, and runs `install.sh`. Afterwards, grant Accessibility access to
-OmniWM and skhd in System Settings > Privacy & Security.
+OmniWM and skhd (and AeroSpace, if you switch to it) in System Settings >
+Privacy & Security.
 
 ## Layout
 
@@ -30,15 +31,50 @@ Because whole directories are symlinked, edits made by apps (or by you in
 ## install.sh
 
 ```sh
-./install.sh            # brew + link + tmux plugins + services
-./install.sh link       # only (re)create symlinks
+./install.sh            # everything below, in this order
 ./install.sh brew       # only brew bundle
+./install.sh link       # only (re)create symlinks and rebuild the bat cache
 ./install.sh tmux       # clone tmux plugins if missing
+./install.sh yazi       # install yazi plugins pinned in package.toml
+./install.sh defaults   # macOS defaults (turns off Zen's in-app updater)
 ./install.sh services   # sketchybar, skhd, custom LaunchAgents
 ```
 
 It is idempotent. Anything it would overwrite is moved to
 `~/.macdots-backup/<timestamp>/`.
+
+## Window managers
+
+OmniWM (with skhd for hotkeys) is the default. AeroSpace, with JankyBorders for
+the focus border, is installed alongside it on trial. Switch between them with
+`home/scripts/wm-switch.sh`. It quits one WM, starts the other, and swaps
+login items and LaunchAgents, without deleting either setup:
+
+```sh
+~/scripts/wm-switch.sh aerospace
+~/scripts/wm-switch.sh omniwm
+~/scripts/wm-switch.sh            # show which one is running
+```
+
+SketchyBar works with whichever WM is running. The screenshot script supports
+both, but its hotkeys live in skhd, which is off under AeroSpace; the AeroSpace
+equivalents are commented out in `config/aerospace/aerospace.toml`.
+
+## Scripts
+
+`home/scripts` is linked to `~/scripts`, which is on `PATH`.
+
+| Script              | Alias    | Does                                                       |
+| ------------------- | -------- | ---------------------------------------------------------- |
+| `brew-update.sh`    | `bup`    | update and upgrade everything (casks too), then autoremove |
+| `brew-clean.sh`     | `bclean` | prune caches, then run brew missing and brew doctor        |
+| `wm-switch.sh`      |          | switch between OmniWM and AeroSpace                        |
+
+## Neovim
+
+A native `vim.pack` config with no plugin manager. See
+[config/nvim/README.md](config/nvim/README.md) for plugins, language servers,
+and keymaps.
 
 ## Common tasks
 
