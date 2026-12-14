@@ -35,6 +35,12 @@ scrollbar = system
 
 # MacOS
 macos-titlebar-style = hidden
+# Option sends Alt (for tmux/nvim M- bindings) instead of typing ∆, ˚, etc.
+macos-option-as-alt = true
 
 # cmd+e sends ctrl+e (deja accept) so the thumb can reach it on a stock keyboard
 keybind = cmd+e=text:\x05
+
+# cmd+shift+h/l send alt+shift+h/l (tmux previous/next window)
+keybind = cmd+shift+h=text:\x1bH
+keybind = cmd+shift+l=text:\x1bL
