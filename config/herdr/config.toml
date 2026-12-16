@@ -1,25 +1,25 @@
 onboarding = false
 
 [theme.custom]
-# Rosé Pine Moon; reset backgrounds preserve terminal transparency.
+# Rosé Pine; reset backgrounds preserve terminal transparency.
 accent = "#c4a7e7"
 panel_bg = "reset"
 sidebar_bg = "reset"
-active_row_bg = "#393552"
-selection_bg = "#44415a"
-surface0 = "#393552"
-surface1 = "#44415a"
-surface_dim = "#232136"
+active_row_bg = "#26233a"
+selection_bg = "#403d52"
+surface0 = "#26233a"
+surface1 = "#403d52"
+surface_dim = "#191724"
 overlay0 = "#6e6a86"
 overlay1 = "#6e6a86"
 text = "#e0def4"
 subtext0 = "#908caa"
 mauve = "#c4a7e7"
-green = "#3e8fb0"
+green = "#31748f"
 yellow = "#f6c177"
 red = "#eb6f92"
 blue = "#9ccfd8"
-teal = "#3e8fb0"
+teal = "#31748f"
 peach = "#f6c177"
 
 # Keys mirror ~/.config/tmux/tmux.conf where herdr has a matching action.

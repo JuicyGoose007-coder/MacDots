@@ -1,5 +1,4 @@
-# Rosé Pine Moon theme. Colours come from colors.sh (keep it in sync with
-# kitty/themes/rose-pine-moon.conf); items are drawn as rounded pills to match
+# Rosé Pine main theme. Colours come from colors.sh; items are rounded pills to match
 # starship. Item reference: https://felixkratz.github.io/SketchyBar/config/items
 
 PLUGIN_DIR="$CONFIG_DIR/plugins"

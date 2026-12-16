@@ -97,16 +97,15 @@ zstyle ':completion:*' menu select
 zstyle ':completion:*' insert-tab false  # Tab on an empty line opens fzf-tab
 zstyle ':completion:*:default' list-colors ${(s.:.)LS_COLORS}
 
-# Rosé Pine Moon with transparent main and gutter backgrounds
-zstyle ':fzf-tab:*' fzf-flags '--color=fg:#908caa,bg:-1,hl:#ea9a97,fg+:#e0def4,bg+:#393552,hl+:#ea9a97,border:#44415a,header:#3e8fb0,gutter:-1,spinner:#f6c177,info:#9ccfd8,pointer:#c4a7e7,marker:#eb6f92,prompt:#908caa'
 
 # ============================================================================
 # FZF CONFIGURATION
 # ============================================================================
 
 if command -v fzf >/dev/null 2>&1; then
-    # Rosé Pine Moon
-    export FZF_DEFAULT_OPTS="--color=fg:#908caa,bg:-1,hl:#ea9a97,fg+:#e0def4,bg+:#393552,hl+:#ea9a97,border:#44415a,header:#3e8fb0,gutter:-1,spinner:#f6c177,info:#9ccfd8,pointer:#c4a7e7,marker:#eb6f92,prompt:#908caa"
+    # Rosé Pine with transparent main and gutter backgrounds
+    export FZF_DEFAULT_OPTS="--color=fg:#908caa,bg:-1,hl:#ebbcba,fg+:#e0def4,bg+:#26233a,hl+:#ebbcba,border:#403d52,header:#9ccfd8,gutter:-1,spinner:#f6c177,info:#9ccfd8,pointer:#c4a7e7,marker:#eb6f92,prompt:#908caa"
+    zstyle ':fzf-tab:*' fzf-flags "$FZF_DEFAULT_OPTS"
     # Catppuccin Mocha (alternative theme)
     # export FZF_DEFAULT_OPTS="--color=bg+:#313244,bg:-1,spinner:#f5e0dc,hl:#89b4fa,fg:#cdd6f4,header:#89b4fa,info:#cba6f7,pointer:#f5e0dc,marker:#a6e3a1,fg+:#cdd6f4,prompt:#cba6f7,hl+:#89b4fa,border:#6c7086,gutter:-1"
 
@@ -330,8 +329,8 @@ eval "$(starship init zsh)"
 # BAT CONFIGURATION
 # ============================================================================
 
-export BAT_THEME="rose-pine-moon"
-# export BAT_THEME="rose-pine"
+# export BAT_THEME="rose-pine-moon"
+export BAT_THEME="rose-pine"
 # export BAT_THEME="Catppuccin Mocha"
 # export BAT_THEME="gruvbox-dark"
 

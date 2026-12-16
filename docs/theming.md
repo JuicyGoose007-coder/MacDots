@@ -1,36 +1,35 @@
-# Rosé Pine Moon
+# Rosé Pine (main)
 
-The active theme is Rosé Pine Moon: foam window borders, iris SketchyBar
+The active theme is Rosé Pine (main): foam window borders, iris SketchyBar
 workspace highlights, and a rose accent in the tmux bar. Existing layouts,
-fonts, keybindings, and rounded status pills are preserved. The Rosé Pine
-(main) and Catppuccin Mocha files are kept alongside, so switching back is one
-line per app.
+fonts and rounded status pills are preserved. Rosé Pine Moon and Catppuccin
+Mocha files remain available as alternatives.
 
 | Component | Theme configuration |
 | --- | --- |
-| Neovim | `variant = "moon"` in `config/nvim/lua/colorscheme.lua` |
-| Ghostty | `config/ghostty/themes/rose-pine-moon` |
-| Kitty | `config/kitty/themes/rose-pine-moon.conf` |
-| Starship | `palettes.rose_pine_moon` in `config/starship/starship.toml` (one-line prompt laid out like the tmux bar; no other palettes) |
+| Neovim | Set `variant` in `config/nvim/lua/colorscheme.lua` |
+| Ghostty | `config/ghostty/themes/rose-pine` |
+| Kitty | `config/kitty/themes/rose-pine.conf` |
+| Starship | `palettes.rose_pine` in `config/starship/starship.toml` |
 | SketchyBar | `config/sketchybar/colors.sh` |
 | JankyBorders | `active_color` in `config/borders/bordersrc` |
-| OmniWM | Border, overview, and workspace accent colors in `config/omniwm/settings.toml` |
-| tmux | `config/tmux/themes/rose-pine-moon.conf` |
-| Yazi | `config/yazi/flavors/rose-pine-moon.yazi/` |
-| Superfile | Built-in `rose-pine-moon` theme |
+| OmniWM | `config/omniwm/settings.luau` and `config/omniwm/shell/default/shell.luau` (legacy: `settings.toml`) |
+| tmux | `config/tmux/themes/rose-pine.conf` |
+| Yazi | `config/yazi/flavors/rose-pine.yazi/` |
+| Superfile | Built-in `rose-pine` theme |
 | Herdr | `theme.custom` in `config/herdr/config.toml` |
 | fzf / fzf-tab | `home/.zshrc` |
-| bat | `config/bat/config` and `config/bat/themes/rose-pine-moon.tmTheme` |
-| btop | `config/btop/themes/rose-pine-moon.theme` |
-| Atuin | `config/atuin/themes/rose-pine-moon.toml` |
+| bat | `config/bat/config` and `config/bat/themes/rose-pine.tmTheme` |
+| btop | `config/btop/themes/rose-pine.theme` |
+| Atuin | `config/atuin/themes/rose-pine.toml` |
 | Lazygit | `config/lazygit/config.yml` |
 | Fastfetch | `config/fastfetch/config.jsonc` |
 
 Rosé Pine has no green. Where Catppuccin used green, the custom configs use
-pine (`#3e8fb0`).
+pine (`#31748f`).
 
 Ghostty runs at 90% opacity and Kitty at 80%, both with their existing blur,
-and both override the default foreground to pine (`#3e8fb0`). Terminal apps use
+and both override the default foreground to pine (`#31748f`). Terminal apps use
 the terminal's background wherever supported. Selections, graphs, and status
 pills retain colors so their state stays visible. Neovim's colorscheme runs with
 `transparency = true`. SketchyBar and OmniWM's overview backdrop remain
@@ -51,4 +50,4 @@ Upstream themes: [Ghostty](https://github.com/rose-pine/ghostty),
 [fzf](https://github.com/rose-pine/fzf), and
 [Yazi](https://github.com/rose-pine/yazi) (syntax theme).
 Their MIT notices are retained in `theme-licenses/`.
-Custom components use the [Rosé Pine Moon palette](https://rosepinetheme.com/palette/).
+Custom components use the [Rosé Pine main palette](https://rosepinetheme.com/palette/).

@@ -1,8 +1,8 @@
 # ghostty config — only what differs from the defaults (ghostty +show-config --default)
 
-theme = rose-pine-moon
-# default text in rose pine moon "pine"
-foreground = #3e8fb0
+theme = rose-pine
+# Default text in Rosé Pine's pine accent
+foreground = #31748f
 background-opacity = 0.9
 background-blur = 25
 
