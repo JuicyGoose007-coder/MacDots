@@ -56,9 +56,19 @@ login items and LaunchAgents, without deleting either setup:
 ~/scripts/wm-switch.sh            # show which one is running
 ```
 
-SketchyBar works with whichever WM is running. The screenshot script supports
-both, but its hotkeys live in skhd, which is off under AeroSpace; the AeroSpace
-equivalents are commented out in `config/aerospace/aerospace.toml`.
+SketchyBar works with either WM. [skhd](config/skhd/skhdrc) owns shortcuts under
+OmniWM (native hotkeys disabled). AeroSpace handles its own shortcuts when active.
+Both use `Alt+P`, `Ctrl+Shift+P` and `Ctrl+Shift+W` for area, full and window captures.
+
+- `Alt+H/J/K/L` focuses windows. `Alt+U` / `Alt+;` goes forward/back on the
+  current monitor. `Alt+1–9` selects a workspace; add Shift to move and follow.
+- `Alt+R` opens Rex. `Alt+Shift+R` cycles width, `Ctrl+Alt+Shift+R` cycles
+  height and `Ctrl+Alt+R` resets height in OmniWM.
+- `Alt+A` toggles Ghostty Quick Terminal. `Alt+Q` dismisses it or calls
+  `~/.local/bin/closeorquit`. `Alt+Shift+Q` uses `~/.local/bin/quitall`.
+- `Alt+Shift+;` enters service mode. Under skhd, Esc reloads, F toggles floating,
+  R expels one window, Shift+Alt+H/J/K/L moves it, and Backspace closes the
+  other windows on the focused workspace. Each action exits service mode.
 
 ## Scripts
 

@@ -129,7 +129,7 @@ alt-slash = 'layout tiles horizontal vertical'
 alt-shift-b = 'balance-sizes'
 alt-tab = 'focus-back-and-forth'
 
-# ─── Focus Navigation (alt-k is "previous workspace", as in skhdrc) ───
+# ─── Focus Navigation ───
 alt-left = 'focus left'
 alt-down = 'focus down'
 alt-up = 'focus up'
@@ -220,12 +220,9 @@ alt-shift-minus = 'resize height -50'
 alt-shift-equal = 'resize height +50'
 
 # ─── Screenshots ───
-alt-p = '''exec-and-forget f="$HOME/Pictures/Screenshots/Screenshot-area-$(date +%Y%m%d-%H%M%S).png"; /usr/sbin/screencapture -i -s "$f" && [ -s "$f" ] && /usr/bin/osascript -e 'on run argv' -e 'set the clipboard to (read (POSIX file (item 1 of argv)) as «class PNGf»)' -e 'end run' "$f"'''
-ctrl-shift-p = '''exec-and-forget f="$HOME/Pictures/Screenshots/Screenshot-full-$(date +%Y%m%d-%H%M%S).png"; /usr/sbin/screencapture "$f" && [ -s "$f" ] && /usr/bin/osascript -e 'on run argv' -e 'set the clipboard to (read (POSIX file (item 1 of argv)) as «class PNGf»)' -e 'end run' "$f"'''
-ctrl-shift-w = '''exec-and-forget f="$HOME/Pictures/Screenshots/Screenshot-window-$(date +%Y%m%d-%H%M%S).png"; /usr/sbin/screencapture -i -w "$f" && [ -s "$f" ] && /usr/bin/osascript -e 'on run argv' -e 'set the clipboard to (read (POSIX file (item 1 of argv)) as «class PNGf»)' -e 'end run' "$f"'''
-# alt-p = 'exec-and-forget $HOME/.config/skhd/screenshot.sh -i'
-# ctrl-shift-p = 'exec-and-forget $HOME/.config/skhd/screenshot.sh'
-# ctrl-shift-w = 'exec-and-forget $HOME/.config/skhd/screenshot.sh --focused-window'
+alt-p = 'exec-and-forget /bin/sh "$HOME/.config/skhd/screenshot.sh" area'
+ctrl-shift-p = 'exec-and-forget /bin/sh "$HOME/.config/skhd/screenshot.sh" full'
+ctrl-shift-w = 'exec-and-forget /bin/sh "$HOME/.config/skhd/screenshot.sh" window'
 
 # ─── Power ───
 alt-shift-p = 'exec-and-forget pmset displaysleepnow'

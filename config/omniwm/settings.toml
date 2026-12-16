@@ -54,7 +54,7 @@ top = 52.0
 animationSpeed = 1.0
 animationsEnabled = true
 defaultLayoutType = "niri"
-hotkeysEnabled = true
+hotkeysEnabled = false # skhd owns all global shortcuts.
 hyperKeyModifiers = "Control+Option+Shift+Command"
 ipcEnabled = true
 preventSleepEnabled = false
@@ -134,9 +134,9 @@ zoom = 1.0
 
 [overview.backdrop]
 alpha = 0.0
-blue = 0.211765
-green = 0.129412
-red = 0.137255
+blue = 0.141176
+green = 0.090196
+red = 0.098039
 
 [overview.windowBorders]
 
@@ -148,9 +148,9 @@ red = 0.611765
 
 [overview.windowBorders.normal]
 alpha = 0.6
-blue = 0.431373
-green = 0.321569
-red = 0.337255
+blue = 0.403922
+green = 0.309804
+red = 0.321569
 
 [overview.windowBorders.selected]
 alpha = 1.0

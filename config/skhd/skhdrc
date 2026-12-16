@@ -1,31 +1,35 @@
-# skhd — niri binds ported to macOS (Mod = Option/alt), driving OmniWM via omniwmctl
-# Source: github.com/JuicyGoose007-coder/dotfiles config/.config/niri/sections/binds.kdl
+# skhd owns global shortcuts. Mirror AeroSpace's main and service modes, plus OmniWM extras.
 # Reload: skhd --reload
 
 # ─── Applications ───
 alt - return : open -na Ghostty
 alt - b      : open -na Firefox --env MOZ_DISABLE_SAFE_MODE_KEY=1 --args -P main --new-window
-# alt - s      : open -na Ghostty --args -e /opt/homebrew/bin/spf
 alt - s      : open -na Ghostty --args -e /opt/homebrew/bin/yazi
 # kitty kept as the backup terminal
 shift + alt - return : open -na kitty
 shift + alt - s      : open -na kitty --args /opt/homebrew/bin/yazi
 alt - e      : open "$HOME"
-alt - d      : /opt/homebrew/bin/skhd -k "ctrl - space"
+alt - d      : /usr/bin/osascript -e 'delay 0.15' -e 'tell application "System Events" to keystroke space using command down'
+alt - r      : open -na Rex
+alt - a      : /usr/bin/osascript "$HOME/.config/skhd/quick-terminal.applescript" toggle
 alt - v      : /opt/homebrew/bin/omniwmctl command open-command-palette clipboard
 alt - space  : /opt/homebrew/bin/omniwmctl command toggle-overview
 cmd - m      : open -a Messages
 shift + alt - w : open -a /Applications/floatpane.app
-alt - z      : open -na zen --env MOZ_DISABLE_SAFE_MODE_KEY=1 --args 
+alt - z      : open -na zen --env MOZ_DISABLE_SAFE_MODE_KEY=1 --args
 
 # ─── Window Management ───
-alt - q         : $HOME/.local/bin/closeorquit
-shift + alt - q : $HOME/.local/bin/quitall
+alt - q         : /usr/bin/osascript "$HOME/.config/skhd/quick-terminal.applescript" dismiss
+shift + alt - q : "$HOME/.local/bin/quitall"
 shift + alt - f : /opt/homebrew/bin/omniwmctl command toggle-container-full-primary-span
 alt - f         : /opt/homebrew/bin/omniwmctl command toggle-fullscreen
 shift + alt - t : /opt/homebrew/bin/omniwmctl command toggle-focused-window-floating
 shift + alt - v : /opt/homebrew/bin/omniwmctl command toggle-floating-focus
 alt - w         : /opt/homebrew/bin/omniwmctl command toggle-column-tabbed
+# Slash: split orientation (Dwindle only).
+alt - 0x2C      : /opt/homebrew/bin/omniwmctl command toggle-split
+shift + alt - b : /opt/homebrew/bin/omniwmctl command balance-sizes
+alt - tab       : /opt/homebrew/bin/omniwmctl command focus previous
 
 # ─── Focus Navigation ───
 alt - left  : /opt/homebrew/bin/omniwmctl command focus left
@@ -34,17 +38,18 @@ alt - up    : /opt/homebrew/bin/omniwmctl command focus up
 alt - right : /opt/homebrew/bin/omniwmctl command focus right
 alt - h     : /opt/homebrew/bin/omniwmctl command focus left
 alt - j     : /opt/homebrew/bin/omniwmctl command focus down
+alt - k     : /opt/homebrew/bin/omniwmctl command focus up
 alt - l     : /opt/homebrew/bin/omniwmctl command focus right
 
 # ─── Window Movement ───
-shift + alt - left  : /opt/homebrew/bin/omniwmctl command move-column left
-shift + alt - down  : /opt/homebrew/bin/omniwmctl command move-window-down
-shift + alt - up    : /opt/homebrew/bin/omniwmctl command move-window-up
-shift + alt - right : /opt/homebrew/bin/omniwmctl command move-column right
-shift + alt - h     : /opt/homebrew/bin/omniwmctl command move-column left
-shift + alt - j     : /opt/homebrew/bin/omniwmctl command move-window-down
-shift + alt - k     : /opt/homebrew/bin/omniwmctl command move-window-up
-shift + alt - l     : /opt/homebrew/bin/omniwmctl command move-column right
+shift + alt - left  : /opt/homebrew/bin/omniwmctl command move left
+shift + alt - down  : /opt/homebrew/bin/omniwmctl command move down
+shift + alt - up    : /opt/homebrew/bin/omniwmctl command move up
+shift + alt - right : /opt/homebrew/bin/omniwmctl command move right
+shift + alt - h     : /opt/homebrew/bin/omniwmctl command move left
+shift + alt - j     : /opt/homebrew/bin/omniwmctl command move down
+shift + alt - k     : /opt/homebrew/bin/omniwmctl command move up
+shift + alt - l     : /opt/homebrew/bin/omniwmctl command move right
 
 # ─── Column Navigation ───
 alt - home        : /opt/homebrew/bin/omniwmctl command focus-column first
@@ -59,49 +64,57 @@ ctrl + alt - h     : /opt/homebrew/bin/omniwmctl command focus-monitor prev
 ctrl + alt - j     : /opt/homebrew/bin/omniwmctl command focus-monitor next
 ctrl + alt - k     : /opt/homebrew/bin/omniwmctl command focus-monitor prev
 ctrl + alt - l     : /opt/homebrew/bin/omniwmctl command focus-monitor next
+ctrl + cmd - tab   : /opt/homebrew/bin/omniwmctl command focus-monitor next
 
 # ─── Move to Monitor ───
-shift + ctrl + alt - left  : /opt/homebrew/bin/omniwmctl command move-to-monitor left
-shift + ctrl + alt - down  : /opt/homebrew/bin/omniwmctl command move-to-monitor down
-shift + ctrl + alt - up    : /opt/homebrew/bin/omniwmctl command move-to-monitor up
-shift + ctrl + alt - right : /opt/homebrew/bin/omniwmctl command move-to-monitor right
-shift + ctrl + alt - h     : /opt/homebrew/bin/omniwmctl command move-to-monitor left
-shift + ctrl + alt - j     : /opt/homebrew/bin/omniwmctl command move-to-monitor down
-shift + ctrl + alt - k     : /opt/homebrew/bin/omniwmctl command move-to-monitor up
-shift + ctrl + alt - l     : /opt/homebrew/bin/omniwmctl command move-to-monitor right
+shift + ctrl + alt - left  : /bin/sh "$HOME/.config/skhd/move-follow.sh" move-to-monitor left
+shift + ctrl + alt - down  : /bin/sh "$HOME/.config/skhd/move-follow.sh" move-to-monitor down
+shift + ctrl + alt - up    : /bin/sh "$HOME/.config/skhd/move-follow.sh" move-to-monitor up
+shift + ctrl + alt - right : /bin/sh "$HOME/.config/skhd/move-follow.sh" move-to-monitor right
+shift + ctrl + alt - h     : /bin/sh "$HOME/.config/skhd/move-follow.sh" move-to-monitor left
+shift + ctrl + alt - j     : /bin/sh "$HOME/.config/skhd/move-follow.sh" move-to-monitor down
+shift + ctrl + alt - k     : /bin/sh "$HOME/.config/skhd/move-follow.sh" move-to-monitor up
+shift + ctrl + alt - l     : /bin/sh "$HOME/.config/skhd/move-follow.sh" move-to-monitor right
 
 # ─── Workspace Navigation ───
 alt - pagedown    : /opt/homebrew/bin/omniwmctl command switch-workspace next
 alt - pageup      : /opt/homebrew/bin/omniwmctl command switch-workspace prev
 alt - u           : /opt/homebrew/bin/omniwmctl command switch-workspace next
-alt - k           : /opt/homebrew/bin/omniwmctl command switch-workspace prev
-ctrl + alt - down : /opt/homebrew/bin/omniwmctl command move-column-to-workspace down
-ctrl + alt - up   : /opt/homebrew/bin/omniwmctl command move-column-to-workspace up
-ctrl + alt - u    : /opt/homebrew/bin/omniwmctl command move-column-to-workspace down
-ctrl + alt - i    : /opt/homebrew/bin/omniwmctl command move-column-to-workspace up
+alt - 0x29        : /opt/homebrew/bin/omniwmctl command switch-workspace prev
+ctrl + alt - tab  : /opt/homebrew/bin/omniwmctl command switch-workspace back-and-forth
+ctrl + alt - down : /bin/sh "$HOME/.config/skhd/move-follow.sh" move-to-workspace down
+ctrl + alt - up   : /bin/sh "$HOME/.config/skhd/move-follow.sh" move-to-workspace up
+ctrl + alt - u    : /bin/sh "$HOME/.config/skhd/move-follow.sh" move-to-workspace down
+ctrl + alt - i    : /bin/sh "$HOME/.config/skhd/move-follow.sh" move-to-workspace up
 
 # ─── Named Workspaces (1=Main, 2=Media, 3, 4-8, 9=Discord) ───
-alt - m : /opt/homebrew/bin/omniwmctl command switch-workspace 1
-alt - g : /opt/homebrew/bin/omniwmctl command switch-workspace 2
-alt - n : /opt/homebrew/bin/omniwmctl command switch-workspace 3
-alt - 4 : /opt/homebrew/bin/omniwmctl command switch-workspace 4
-alt - 5 : /opt/homebrew/bin/omniwmctl command switch-workspace 5
-alt - 6 : /opt/homebrew/bin/omniwmctl command switch-workspace 6
-alt - 7 : /opt/homebrew/bin/omniwmctl command switch-workspace 7
-alt - 8 : /opt/homebrew/bin/omniwmctl command switch-workspace 8
-alt - 9 : /opt/homebrew/bin/omniwmctl command switch-workspace 9
-alt - i : /opt/homebrew/bin/omniwmctl command switch-workspace 9
+alt - m : /opt/homebrew/bin/omniwmctl command switch-workspace anywhere 1
+alt - g : /opt/homebrew/bin/omniwmctl command switch-workspace anywhere 2
+alt - n : /opt/homebrew/bin/omniwmctl command switch-workspace anywhere 3
+alt - 1 : /opt/homebrew/bin/omniwmctl command switch-workspace anywhere 1
+alt - 2 : /opt/homebrew/bin/omniwmctl command switch-workspace anywhere 2
+alt - 3 : /opt/homebrew/bin/omniwmctl command switch-workspace anywhere 3
+alt - 4 : /opt/homebrew/bin/omniwmctl command switch-workspace anywhere 4
+alt - 5 : /opt/homebrew/bin/omniwmctl command switch-workspace anywhere 5
+alt - 6 : /opt/homebrew/bin/omniwmctl command switch-workspace anywhere 6
+alt - 7 : /opt/homebrew/bin/omniwmctl command switch-workspace anywhere 7
+alt - 8 : /opt/homebrew/bin/omniwmctl command switch-workspace anywhere 8
+alt - 9 : /opt/homebrew/bin/omniwmctl command switch-workspace anywhere 9
+alt - i : /opt/homebrew/bin/omniwmctl command switch-workspace anywhere 9
 
-shift + alt - m : /opt/homebrew/bin/omniwmctl command move-column-to-workspace 1
-shift + alt - g : /opt/homebrew/bin/omniwmctl command move-column-to-workspace 2
-shift + alt - n : /opt/homebrew/bin/omniwmctl command move-column-to-workspace down
-shift + alt - 4 : /opt/homebrew/bin/omniwmctl command move-column-to-workspace 4
-shift + alt - 5 : /opt/homebrew/bin/omniwmctl command move-column-to-workspace 5
-shift + alt - 6 : /opt/homebrew/bin/omniwmctl command move-column-to-workspace 6
-shift + alt - 7 : /opt/homebrew/bin/omniwmctl command move-column-to-workspace 7
-shift + alt - 8 : /opt/homebrew/bin/omniwmctl command move-column-to-workspace 8
-shift + alt - 9 : /opt/homebrew/bin/omniwmctl command move-column-to-workspace 9
-shift + alt - i : /opt/homebrew/bin/omniwmctl command move-column-to-workspace 9
+shift + alt - m : /bin/sh "$HOME/.config/skhd/move-follow.sh" move-to-workspace 1
+shift + alt - g : /bin/sh "$HOME/.config/skhd/move-follow.sh" move-to-workspace 2
+shift + alt - n : /bin/sh "$HOME/.config/skhd/move-follow.sh" move-to-workspace 3
+shift + alt - 1 : /bin/sh "$HOME/.config/skhd/move-follow.sh" move-to-workspace 1
+shift + alt - 2 : /bin/sh "$HOME/.config/skhd/move-follow.sh" move-to-workspace 2
+shift + alt - 3 : /bin/sh "$HOME/.config/skhd/move-follow.sh" move-to-workspace 3
+shift + alt - 4 : /bin/sh "$HOME/.config/skhd/move-follow.sh" move-to-workspace 4
+shift + alt - 5 : /bin/sh "$HOME/.config/skhd/move-follow.sh" move-to-workspace 5
+shift + alt - 6 : /bin/sh "$HOME/.config/skhd/move-follow.sh" move-to-workspace 6
+shift + alt - 7 : /bin/sh "$HOME/.config/skhd/move-follow.sh" move-to-workspace 7
+shift + alt - 8 : /bin/sh "$HOME/.config/skhd/move-follow.sh" move-to-workspace 8
+shift + alt - 9 : /bin/sh "$HOME/.config/skhd/move-follow.sh" move-to-workspace 9
+shift + alt - i : /bin/sh "$HOME/.config/skhd/move-follow.sh" move-to-workspace 9
 
 # ─── Column Management ───
 alt - 0x21 : /opt/homebrew/bin/omniwmctl command consume-or-expel-window-left
@@ -109,25 +122,38 @@ alt - 0x1E : /opt/homebrew/bin/omniwmctl command consume-or-expel-window-right
 alt - 0x2F : /opt/homebrew/bin/omniwmctl command expel-window-from-column
 
 # ─── Sizing & Layout ───
-alt - r         : /opt/homebrew/bin/omniwmctl command cycle-size forward
-shift + alt - r : /opt/homebrew/bin/omniwmctl command cycle-window-secondary-span forward
+shift + alt - r : /opt/homebrew/bin/omniwmctl command cycle-size forward
+ctrl + shift + alt - r : /opt/homebrew/bin/omniwmctl command cycle-window-secondary-span forward
 ctrl + alt - r  : /opt/homebrew/bin/omniwmctl command reset-window-secondary-span
 ctrl + alt - f  : /opt/homebrew/bin/omniwmctl command expand-container-to-available-primary-span
-alt - c         : /opt/homebrew/bin/omniwmctl command center-column
+alt - c         : /opt/homebrew/bin/omniwmctl command align-column center
 ctrl + alt - c  : /opt/homebrew/bin/omniwmctl command center-visible-columns
 
 # ─── Manual Sizing ───
-alt - 0x1B         : /opt/homebrew/bin/omniwmctl command set-container-primary-span -10%
-alt - 0x18         : /opt/homebrew/bin/omniwmctl command set-container-primary-span +10%
-shift + alt - 0x1B : /opt/homebrew/bin/omniwmctl command set-window-secondary-span -10%
-shift + alt - 0x18 : /opt/homebrew/bin/omniwmctl command set-window-secondary-span +10%
+alt - 0x1B         : /opt/homebrew/bin/omniwmctl command set-container-primary-span -50
+alt - 0x18         : /opt/homebrew/bin/omniwmctl command set-container-primary-span +50
+shift + alt - 0x1B : /opt/homebrew/bin/omniwmctl command set-window-secondary-span -50
+shift + alt - 0x18 : /opt/homebrew/bin/omniwmctl command set-window-secondary-span +50
 
 # ─── Screenshots ───
-# Follow OmniWM focus for monitor/window captures; Option+P selects an area.
-# Each saves to ~/Pictures/Screenshots and copies to the clipboard
-alt - p          : $HOME/.config/skhd/screenshot.sh -i
-ctrl + shift - p : $HOME/.config/skhd/screenshot.sh
-ctrl + shift - w : $HOME/.config/skhd/screenshot.sh --focused-window
+alt - p          : /bin/sh "$HOME/.config/skhd/screenshot.sh" area
+ctrl + shift - p : /bin/sh "$HOME/.config/skhd/screenshot.sh" full
+ctrl + shift - w : /bin/sh "$HOME/.config/skhd/screenshot.sh" window
 
 # ─── Power ───
 shift + alt - p : pmset displaysleepnow
+
+# ─── One-shot service mode (Shift+Alt+;) ───
+# skhd can't combine a command and mode transition. Reload returns to default
+# even if an action fails. Expel one window in lieu of flattening the tree.
+:: service @
+shift + alt - 0x29 ; service
+service < escape    : /opt/homebrew/bin/skhd --reload
+service < r         : /opt/homebrew/bin/omniwmctl command expel-window-from-column; /opt/homebrew/bin/skhd --reload
+service < f         : /opt/homebrew/bin/omniwmctl command toggle-focused-window-floating; /opt/homebrew/bin/skhd --reload
+# 0x33 is the Mac Delete (Backspace) key.
+service < 0x33      : /bin/sh "$HOME/.config/skhd/close-others.sh"; /opt/homebrew/bin/skhd --reload
+service < shift + alt - h : /opt/homebrew/bin/omniwmctl command move left; /opt/homebrew/bin/skhd --reload
+service < shift + alt - j : /opt/homebrew/bin/omniwmctl command move down; /opt/homebrew/bin/skhd --reload
+service < shift + alt - k : /opt/homebrew/bin/omniwmctl command move up; /opt/homebrew/bin/skhd --reload
+service < shift + alt - l : /opt/homebrew/bin/omniwmctl command move right; /opt/homebrew/bin/skhd --reload
