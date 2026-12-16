@@ -76,7 +76,7 @@ First launch clones the plugins and builds treesitter parsers. Restart after.
 
 | Plugin                      |                                                       |
 | --------------------------- | ----------------------------------------------------- |
-| rose-pine                   | colorscheme (moon, transparent)                       |
+| rose-pine                   | colorscheme (main, transparent)                       |
 | nvim-treesitter             | syntax highlighting and code parsing                  |
 | mini.icons                  | file and language icons                               |
 | mini.pairs                  | auto-close brackets and quotes                        |
