@@ -22,7 +22,7 @@
       "src": "https://github.com/sindrets/diffview.nvim"
     },
     "gitsigns.nvim": {
-      "rev": "27dbb8d4b0bd24d472f3489e59cc8c09437986da",
+      "rev": "af9d944f1975414b5642cc189fb80af65f04d547",
       "src": "https://github.com/lewis6991/gitsigns.nvim"
     },
     "lazydev.nvim": {
@@ -83,7 +83,7 @@
       "src": "https://github.com/abecodes/tabout.nvim"
     },
     "tiny-cmdline.nvim": {
-      "rev": "497b21f5482a6ec6c2acb4b7b8c5258b94b343e2",
+      "rev": "8f5baa94dda890e8bcad6e303863a9b677e65707",
       "src": "https://github.com/rachartier/tiny-cmdline.nvim"
     },
     "tiny-inline-diagnostic.nvim": {
