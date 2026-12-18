@@ -7,3 +7,9 @@ config/herdr/sessions/
 config/herdr/.plugins.lock
 # yazi packages; restored from config/yazi/package.toml by `ya pkg install`
 config/yazi/plugins/mount.yazi/
+# opencode: local service password and plugin installs
+config/opencode/service.json
+config/opencode/node_modules/
+config/opencode/package.json
+config/opencode/package-lock.json
+config/opencode/bun.lock
